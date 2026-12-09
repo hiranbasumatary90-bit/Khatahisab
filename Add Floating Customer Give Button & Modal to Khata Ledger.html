@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KhataBook Pro • KHATA BOHI PRO</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons UMD CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #E6EAF2;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    /* Custom scrollbar for clean Android mobile appearance */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(13, 36, 68, 0.25);
+      border-radius: 9999px;
+    }
+    /* Dominant 60x-scaled Rupee Hero Typography */
+    .rupee-hero {
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.08;
+    }
+    /* High-legibility 26x-scaled UI Typography */
+    .ui-label-lg {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    /* 3D Tactile Depth & Extrusion Shadows (Navy, Gold & White Palette) */
+    .card-3d {
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.9) inset,
+        0 5px 0 #CBD5E1,
+        0 10px 18px -6px rgba(13, 36, 68, 0.22);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-3d-navy {
+      background: linear-gradient(180deg, #1A427E 0%, #102F5E 100%);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.28) inset,
+        0 4px 0 #081830,
+        0 7px 14px -4px rgba(13, 36, 68, 0.45);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-3d-navy:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.18) inset,
+        0 1px 0 #081830,
+        0 2px 6px rgba(13, 36, 68, 0.35);
+    }
+    .btn-3d-gold {
+      background: linear-gradient(180deg, #F0CE65 0%, #D4AF37 65%, #B58E20 100%);
+      color: #0D2444;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.65) inset,
+        0 4px 0 #8A6914,
+        0 7px 14px -4px rgba(138, 105, 20, 0.45);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-3d-gold:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.4) inset,
+        0 1px 0 #8A6914,
+        0 2px 6px rgba(138, 105, 20, 0.35);
+    }
+    .btn-3d-green {
+      background: linear-gradient(180deg, #1E9E4E 0%, #15803D 100%);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.3) inset,
+        0 4px 0 #0D5327,
+        0 7px 14px -4px rgba(21, 128, 61, 0.42);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-3d-green:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0D5327, 0 2px 5px rgba(21, 128, 61, 0.3);
+    }
+    .btn-3d-red {
+      background: linear-gradient(180deg, #EF4444 0%, #DC2626 100%);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.28) inset,
+        0 4px 0 #991B1B,
+        0 7px 14px -4px rgba(220, 38, 38, 0.42);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-3d-red:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #991B1B, 0 2px 5px rgba(220, 38, 38, 0.3);
+    }
+    /* Gold geometric card accents matching screenshots with 3D extrusion */
+    .navy-gold-card {
+      background: linear-gradient(145deg, #183D73 0%, #102F5E 55%, #081830 100%);
+      border: 2px solid #D4AF37;
+      box-shadow:
+        0 1px 0 rgba(255, 243, 196, 0.45) inset,
+        0 6px 0 #07152B,
+        0 14px 24px -6px rgba(13, 36, 68, 0.48);
+      position: relative;
+      overflow: hidden;
+    }
+    .navy-gold-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 92% 15%, rgba(212, 175, 55, 0.18) 0%, transparent 45%),
+                        radial-gradient(circle at 8% 85%, rgba(212, 175, 55, 0.14) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .gold-gradient-btn {
+      background: linear-gradient(135deg, #E5C158 0%, #D4AF37 55%, #B89022 100%);
+      color: #0D2444;
+    }
+    .gold-membership-bar {
+      background: linear-gradient(90deg, #87661F 0%, #B89030 50%, #87661F 100%);
+      border: 1.5px solid #F3D06B;
+      box-shadow:
+        0 1px 0 rgba(255, 248, 220, 0.5) inset,
+        0 4px 0 #5E4511,
+        0 8px 14px -4px rgba(94, 69, 17, 0.4);
+    }
+    /* 3D Tactile Bottom Navigation Bar */
+    .bottom-nav-3d {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%);
+      border-top: 2px solid #CBD5E1;
+      box-shadow:
+        0 1px 0 #FFFFFF inset,
+        0 -8px 22px -6px rgba(13, 36, 68, 0.22);
+    }
+    .nav-pill-3d-active {
+      background: linear-gradient(180deg, #1B4482 0%, #102F5E 100%);
+      border: 2px solid #D4AF37;
+      color: #F3D06B;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.32) inset,
+        0 4px 0 #07152B,
+        0 7px 12px -3px rgba(13, 36, 68, 0.5);
+      transform: translateY(-2px);
+    }
+    .nav-pill-3d-idle {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EEF2F7 100%);
+      border: 1.5px solid #D8E0EA;
+      color: #334155;
+      box-shadow:
+        0 1px 0 #FFFFFF inset,
+        0 3px 0 #CBD5E1,
+        0 4px 8px -2px rgba(15, 23, 42, 0.12);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-modal {
+      animation: fadeSlideUp 0.18s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-start sm:py-3">
+
+  <!-- Main Android Frame Container -->
+  <div id="appShell" class="w-full max-w-[440px] min-h-screen sm:min-h-[860px] sm:max-h-[920px] bg-[#F4F6FA] sm:rounded-[34px] sm:border-[4px] sm:border-[#1E293B] shadow-[0_24px_65px_rgba(13,36,68,0.28)] flex flex-col overflow-hidden relative">
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[90] w-[92%] max-w-[400px] px-4 py-3 rounded-2xl bg-[#0D2444] border-2 border-[#D4AF37] text-white shadow-2xl flex items-center gap-2.5 text-[15px] font-bold">
+      <span id="toastIcon" class="text-[#F3D06B]">✓</span>
+      <span id="toastText" class="flex-1"></span>
+    </div>
+
+    <!-- =====================================================================
+         UNIFIED TOP HEADER (EXACT MATCH TO ALL 6 REFERENCE SCREENSHOTS)
+         ===================================================================== -->
+    <header id="appHeader" class="bg-white px-4 pt-3.5 pb-3 border-b border-slate-200/90 shrink-0 z-20"></header>
+
+    <!-- =====================================================================
+         SCROLLABLE ACTIVE SCREEN VIEWPORT
+         ===================================================================== -->
+    <main id="appMain" class="flex-1 overflow-y-auto pb-28"></main>
+
+    <!-- =====================================================================
+         FIXED 5-TAB BOTTOM NAVIGATION BAR (EXACT REFERENCE DESIGN)
+         ===================================================================== -->
+    <nav id="appBottomNav" class="bottom-nav-3d px-2 py-2.5 grid grid-cols-5 gap-1.5 shrink-0 z-30 sticky bottom-0"></nav>
+
+    <!-- =====================================================================
+         DYNAMIC MODAL / DRAWER OVERLAY HOST
+         ===================================================================== -->
+    <div id="modalRoot" class="hidden fixed inset-0 bg-black/75 z-50 flex items-end sm:items-center justify-center p-3"></div>
+
+    <!-- =====================================================================
+         LOCK SCREEN OVERLAY (DEFAULT M-PIN: 1234)
+         ===================================================================== -->
+    <div id="lockOverlay" class="hidden fixed inset-0 bg-[#0D2444] z-[100] flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-white rounded-3xl p-6 border-2 border-[#D4AF37] shadow-2xl text-center space-y-4">
+        <div class="flex justify-center" id="lockLogoSlot"></div>
+        <div>
+          <h2 class="text-[22px] font-extrabold text-[#0D2444]">KhataBook Pro Locked</h2>
+          <p id="lockBizName" class="text-[14px] font-semibold text-slate-500 mt-0.5">KAPOOR TRADERS & SONS</p>
+        </div>
+        <div class="bg-[#F4F6FA] p-4 rounded-2xl border border-slate-200 space-y-3">
+          <p class="text-[16px] font-extrabold text-slate-800">Enter 4-Digit M-PIN</p>
+          <p class="text-[13px] text-slate-500">Default M-PIN: <strong>1234</strong></p>
+          <input id="lockPinInput" type="password" maxlength="4" inputmode="numeric" placeholder="••••"
+            class="w-44 mx-auto block text-center tracking-[0.55em] text-[28px] font-extrabold bg-white border-2 border-[#D4AF37] rounded-xl py-2 text-[#0D2444] focus:outline-none" />
+          <p id="lockErrMsg" class="hidden text-[13px] font-bold text-[#DC2626]"></p>
+          <button onclick="attemptUnlockPin()"
+            class="w-full py-3.5 rounded-xl bg-[#0D2444] text-[#F3D06B] border border-[#D4AF37] font-extrabold text-[17px] active:scale-95 transition">
+            Unlock App
+          </button>
+          <button onclick="attemptBiometricUnlock()"
+            class="w-full py-2.5 rounded-xl bg-white border border-slate-300 text-[#0D2444] font-bold text-[15px] flex items-center justify-center gap-2">
+            <span>👆 Unlock with Fingerprint / Biometrics</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =======================================================================
+       PURE VANILLA ES6 JAVASCRIPT ENGINE (PERSISTENT LOCALSTORAGE + ALL 6 SCREENS)
+       ======================================================================= -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'KHATA_BOHI_PRO_V3_STATE';
+      const TODAY_ISO = new Date().toISOString().split('T')[0];
+
+      // -----------------------------------------------------------------------
+      // KP SHIELD SVG GENERATOR (EXACT MATCH TO SCREENSHOTS)
+      // -----------------------------------------------------------------------
+      function getKPShieldSVG(size = 40) {
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 drop-shadow-sm">
+            <defs>
+              <linearGradient id="kpGold" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F6DE88"/>
+                <stop offset="50%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#9E7419"/>
+              </linearGradient>
+              <linearGradient id="kpNavy" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#183A6B"/>
+                <stop offset="100%" stop-color="#0D2444"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 4L10 13.5V30.5C10 45.2 19.4 58.6 32 62C44.6 58.6 54 45.2 54 30.5V13.5L32 4Z" fill="url(#kpGold)"/>
+            <path d="M32 8L13.5 16V30.3C13.5 43.1 21.4 54.8 32 58C42.6 54.8 50.5 43.1 50.5 30.3V16L32 8Z" fill="url(#kpNavy)"/>
+            <text x="32" y="38" text-anchor="middle" fill="url(#kpGold)" font-family="Inter, sans-serif" font-weight="800" font-size="19" letter-spacing="-0.5">KP</text>
+          </svg>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // INITIAL SEED STATE MATCHING ALL 6 REFERENCE SCREENSHOTS
+      // -----------------------------------------------------------------------
+      const DEFAULT_STATE = {
+        activeTab: 'khata',           // 'khata' | 'cashbook' | 'wallet' | 'refer' | 'settings'
+        walletSubView: 'recharge',    // 'recharge' | 'banks'
+        accountMode: 'merchant',      // 'merchant' | 'customer'
+        partyTab: 'customer',         // 'customer' | 'supplier'
+        partySearch: '',
+        selectedPartyId: null,
+        partyTxSearch: '',
+
+        cashbookFilter: 'All',        // 'All' | 'Cash' | 'UPI / Online' | 'Expenses'
+        cashbookSearch: '',
+        openingCashBalance: 12500,
+
+        showPromoBanner: true,
+        mpin: '1234',
+        appLockEnabled: true,
+        language: 'English (Default)',
+        lastBackup: 'Today, 05:30 AM',
+        notifPrefs: { whatsapp: true, sms: true, receipts: true },
+
+        profile: {
+          businessName: 'KAPOOR TRADERS & SONS',
+          ownerName: 'Rajeshwar Kapoor',
+          merchantId: 'KP-884920-IND',
+          shortId: '884920',
+          phone: '+91 98765 43210',
+          gstin: '07AABCK8849M1Z5',
+          tradeLicense: 'MCD-TRD-2026-884920',
+          address: 'Shop 14, Sadar Bazar Wholesale Market, New Delhi 110006',
+          planName: 'Pro Lifetime',
+          planValidUntil: '24 Dec 2027',
+          referralCode: 'KHP884920'
+        },
+
+        parties: [
+          { id: 'c1', type: 'customer', name: 'Amit Kumar', phone: '+91 98112 34091', gstin: '07AAACA1122B1Z9', address: 'Karol Bagh, Delhi' },
+          { id: 'c2', type: 'customer', name: 'Rajesh Sharma', phone: '+91 98104 77812', gstin: '', address: 'Rohini Sector 8, Delhi' },
+          { id: 'c3', type: 'customer', name: 'Vikram Mehta', phone: '+91 99100 55219', gstin: '07AAACV9012K1Z3', address: 'Lajpat Nagar, Delhi' },
+          { id: 'c4', type: 'customer', name: 'Suresh Kirana Store', phone: '+91 98711 22904', gstin: '', address: 'Pitampura, Delhi' },
+          { id: 's1', type: 'supplier', name: 'Bharat Agro & Grain Mills', phone: '+91 98188 11200', gstin: '07AAACB5541P1Z8', address: 'Narela Mandi, Delhi' },
+          { id: 's2', type: 'supplier', name: 'Shree Balaji Packaging Co.', phone: '+91 93122 80941', gstin: '07AAACS3390L1Z2', address: 'Okhla Phase II, Delhi' }
+        ],
+
+        ledger: [
+          // Amit Kumar -> +18,400
+          { id: 'l1', partyId: 'c1', type: 'gave', amount: 30900, date: '2026-12-06', desc: 'Wholesale Grocery & Edible Oil Lot', notes: 'Bill #KP-109' },
+          { id: 'l2', partyId: 'c1', type: 'got', amount: 12500, date: TODAY_ISO, desc: 'Credit Collection - Amit (UPI)', notes: 'UPI Ref 6344019283' },
+          // Rajesh Sharma -> -3,500
+          { id: 'l3', partyId: 'c2', type: 'got', amount: 3500, date: '2026-12-07', desc: 'Advance Deposit for Order', notes: 'Cash Receipt #88' },
+          // Vikram Mehta -> +9,200
+          { id: 'l4', partyId: 'c3', type: 'gave', amount: 9200, date: '2026-12-08', desc: 'Carton Goods & Spices Supply', notes: 'Bill #KP-114' },
+          // Suresh Kirana -> +4,54,900 (Total You Will Collect = 4,82,500)
+          { id: 'l5', partyId: 'c4', type: 'gave', amount: 476900, date: '2026-12-04', desc: 'Monthly Bulk FMCG Distribution', notes: 'Master Bill #KP-098' },
+          { id: 'l6', partyId: 'c4', type: 'got', amount: 22000, date: TODAY_ISO, desc: 'RTGS Part Settlement Received', notes: 'UTR SBIN2612098841' },
+          // Suppliers -> Total You Will Pay = 1,18,240
+          { id: 'l7', partyId: 's1', type: 'got', amount: 94640, date: '2026-12-05', desc: 'Basmati Rice & Wheat Flour 50 Bags', notes: 'Inv #BA-774' },
+          { id: 'l8', partyId: 's1', type: 'gave', amount: 12400, date: TODAY_ISO, desc: 'Supplier NEFT Payment', notes: 'Ref #NEFT90182' },
+          { id: 'l9', partyId: 's2', type: 'got', amount: 32500, date: '2026-12-06', desc: 'Corrugated Boxes & Packing Rolls', notes: 'Inv #SB-310' }
+        ],
+
+        cashbook: [
+          { id: 'cb1', type: 'in', title: 'Counter Sales - Grocery', amount: 4200, mode: 'Cash', category: 'Sales', date: TODAY_ISO, time: '10:15 AM' },
+          { id: 'cb2', type: 'out', title: 'Vendor Payment - Milk', amount: 2800, mode: 'Cash', category: 'Expenses', date: TODAY_ISO, time: '11:05 AM' },
+          { id: 'cb3', type: 'in', title: 'Credit Collection - Amit', amount: 12500, mode: 'UPI / Online', category: 'Collection', date: TODAY_ISO, time: '11:45 AM' },
+          { id: 'cb4', type: 'out', title: 'Staff Lunch & Tea', amount: 350, mode: 'Cash', category: 'Expenses', date: TODAY_ISO, time: '12:20 PM' },
+          { id: 'cb5', type: 'in', title: 'Wholesale Counter Billing', amount: 15500, mode: 'Cash', category: 'Sales', date: TODAY_ISO, time: '12:25 PM' },
+          { id: 'cb6', type: 'out', title: 'Transport & Loading Tempo', amount: 3100, mode: 'UPI / Online', category: 'Expenses', date: TODAY_ISO, time: '12:28 PM' }
+        ],
+
+        walletBalance: 24850.50,
+        fastRewardsPts: 1240,
+        monthlyCashback: 450,
+        todaysSpentBaseline: 1420,
+
+        upcomingBills: [
+          { id: 'ub1', provider: 'Airtel Prepaid', badge: 'airtel', color: '#DC2626', service: 'Mobile', number: '98765 43210', amount: 349, status: 'Recharge Now' },
+          { id: 'ub2', provider: 'Tata Power', badge: 'TATA', color: '#1D4ED8', service: 'Electricity', number: '90018472610', amount: 2140, status: 'Pay Bill' },
+          { id: 'ub3', provider: 'Tata Play', badge: 'TATA PLAY', color: '#9D174D', service: 'DTH', number: '1109283746', amount: 450, status: 'Paid' }
+        ],
+
+        receipts: [
+          {
+            id: 'rc-1',
+            service: 'DTH',
+            provider: 'Tata Play',
+            number: '1109283746',
+            amount: 450,
+            cashback: 22,
+            campaign: 'DTH 5% Assured Cashback',
+            ref: 'BBPS26120900450',
+            receiptNo: 'KBP-RCP-88410',
+            time: 'Today, 09:10 AM'
+          }
+        ],
+
+        banks: [
+          {
+            id: 'b1', bankName: 'State Bank of India', code: 'SBI', color: '#1D4ED8', last4: '4820',
+            accountNo: '38910474820', ifsc: 'SBIN0001428', upi: 'kapoortraders@oksbi',
+            balance: 248150.00, hidden: false, checkedText: 'Checked 2 mins ago',
+            mini: [
+              { desc: 'NEFT CR - Suresh Kirana', amount: 22000, type: 'CR', date: '09 Dec' },
+              { desc: 'UPI DR - Bharat Agro', amount: 12400, type: 'DR', date: '09 Dec' },
+              { desc: 'POS Settlement Batch', amount: 48500, type: 'CR', date: '08 Dec' }
+            ]
+          },
+          {
+            id: 'b2', bankName: 'HDFC Bank', code: 'HDFC', color: '#B91C1C', last4: '9104',
+            accountNo: '502000419104', ifsc: 'HDFC0000412', upi: 'kapoor.sons@okhdfcbank',
+            balance: 312470.40, hidden: false, checkedText: 'Checked 15 mins ago',
+            mini: [
+              { desc: 'RTGS CR - Distributor Rebate', amount: 65000, type: 'CR', date: '08 Dec' },
+              { desc: 'GST Challan Payment', amount: 18420, type: 'DR', date: '06 Dec' }
+            ]
+          },
+          {
+            id: 'b3', bankName: 'ICICI Bank', code: 'ICICI', color: '#C2410C', last4: '2751',
+            accountNo: '000705002751', ifsc: 'ICIC0000007', upi: 'kapoortraders@okicici',
+            balance: 74200.00, hidden: false, checkedText: 'Checked 1 hr ago',
+            mini: [
+              { desc: 'IMPS CR - Vikram Mehta', amount: 15000, type: 'CR', date: '07 Dec' }
+            ]
+          },
+          {
+            id: 'b4', bankName: 'Axis Bank', code: 'AXIS', color: '#881337', last4: '6310',
+            accountNo: '918020048816310', ifsc: 'UTIB0000126', upi: 'kapoor8849@okaxis',
+            balance: 54900.00, hidden: true, checkedText: 'Click to Check Balance',
+            mini: [
+              { desc: 'UPI Merchant Settlement', amount: 19400, type: 'CR', date: '05 Dec' }
+            ]
+          }
+        ],
+
+        referralEarnings: 14500.00,
+        successfulRefers: 28,
+        pendingInvites: 12,
+        bonusPoints: 2400,
+        silverProgress: 5,
+        scratchCards: [
+          { id: 'sc1', title: 'Earn up to', amount: 500, scratched: false, sub: 'Tap to Scratch' },
+          { id: 'sc2', title: 'Cashback Won!', amount: 250, scratched: true, sub: 'Credited' },
+          { id: 'sc3', title: 'Mega Card', amount: 1000, scratched: false, sub: 'Tap to Scratch' }
+        ],
+        referrals: [
+          { id: 'r1', name: 'Suresh Kirana Store', status: 'Earned', amount: 500, date: '08 Dec 2026' },
+          { id: 'r2', name: 'Verma Electricals', status: 'Pending First Khata', amount: 500, date: '09 Dec 2026' },
+          { id: 'r3', name: 'Gupta Sweets & Bakers', status: 'Earned', amount: 500, date: '05 Dec 2026' }
+        ],
+
+        staff: [
+          { id: 'st1', name: 'Rajeshwar Kapoor', phone: '+91 98765 43210', role: 'Admin' },
+          { id: 'st2', name: 'Manoj Tiwari', phone: '+91 98119 44012', role: 'Manager' },
+          { id: 'st3', name: 'Deepak Verma', phone: '+91 99581 77210', role: 'Collection Agent' }
+        ],
+
+        notifications: [
+          { id: 'n1', title: 'Cashback Credited ₹22', body: 'Tata Play DTH bill confirmed via BBPS.', time: '09:10 AM' },
+          { id: 'n2', title: 'Credit Collection ₹12,500', body: 'Amit Kumar payment recorded in Khata & Cashbook.', time: '11:45 AM' }
+        ]
+      };
+
+      // Load or initialize persistent state
+      let state = (function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const parsed = JSON.parse(raw);
+          return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+      })();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      // -----------------------------------------------------------------------
+      // UTILITIES: INDIAN CURRENCY FORMATTING, ESCAPE HTML, TOAST
+      // -----------------------------------------------------------------------
+      function fmtINR(num, decimals = 0) {
+        const n = Number(num) || 0;
+        return n.toLocaleString('en-IN', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      let toastTimer = null;
+      window.showToast = function (message, isError = false) {
+        const banner = document.getElementById('toastBanner');
+        const text = document.getElementById('toastText');
+        const icon = document.getElementById('toastIcon');
+        text.textContent = message;
+        icon.textContent = isError ? '!' : '✓';
+        banner.className = `fixed top-4 left-1/2 -translate-x-1/2 z-[90] w-[92%] max-w-[400px] px-4 py-3 rounded-2xl border-2 text-white shadow-2xl flex items-center gap-2.5 text-[15px] font-bold ${
+          isError ? 'bg-red-900 border-red-400' : 'bg-[#0D2444] border-[#D4AF37]'
+        }`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 3200);
+      };
+
+      // -----------------------------------------------------------------------
+      // COMPUTATIONS
+      // -----------------------------------------------------------------------
+      function getPartyBalances() {
+        const bal = {};
+        state.parties.forEach((p) => (bal[p.id] = 0));
+        state.ledger.forEach((entry) => {
+          if (bal[entry.partyId] === undefined) bal[entry.partyId] = 0;
+          bal[entry.partyId] += entry.type === 'gave' ? entry.amount : -entry.amount;
+        });
+        return bal;
+      }
+
+      function getKhataSummary() {
+        const balances = getPartyBalances();
+        let collect = 0;
+        let pay = 0;
+        Object.values(balances).forEach((v) => {
+          if (v > 0) collect += v;
+          if (v < 0) pay += Math.abs(v);
+        });
+        let todaysGot = 0;
+        let todaysGive = 0;
+        state.ledger.forEach((e) => {
+          if (e.date === TODAY_ISO) {
+            if (e.type === 'got') todaysGot += e.amount;
+            if (e.type === 'gave') todaysGive += e.amount;
+          }
+        });
+        return { balances, collect, pay, todaysGot, todaysGive };
+      }
+
+      function getCashbookSummary() {
+        let cashIn = 0;
+        let cashOut = 0;
+        let inCount = 0;
+        let outCount = 0;
+        let drawer = state.openingCashBalance;
+        let digital = 0;
+        state.cashbook.forEach((c) => {
+          if (c.type === 'in') {
+            cashIn += c.amount;
+            inCount++;
+            if (c.mode === 'Cash') drawer += c.amount;
+            else digital += c.amount;
+          } else {
+            cashOut += c.amount;
+            outCount++;
+            if (c.mode === 'Cash') drawer -= c.amount;
+            else digital -= c.amount;
+          }
+        });
+        return {
+          totalHand: state.openingCashBalance + cashIn - cashOut,
+          cashIn,
+          cashOut,
+          inCount,
+          outCount,
+          drawer,
+          digital
+        };
+      }
+
+      // -----------------------------------------------------------------------
+      // RENDER HEADER
+      // -----------------------------------------------------------------------
+      function renderHeader() {
+        const header = document.getElementById('appHeader');
+        let subtitle = '';
+        let rightControls = '';
+
+        if (state.activeTab === 'khata') {
+          subtitle = `${state.accountMode === 'merchant' ? 'Merchant Account' : 'Customer Portal'} • ID: ${esc(state.profile.shortId)}`;
+          rightControls = `
+            <div class="bg-[#EEF2F6] p-0.5 rounded-full border border-slate-200 flex items-center text-[13px] font-bold">
+              <button onclick="setAccountMode('merchant')" class="px-2.5 py-1 rounded-full transition ${
+                state.accountMode === 'merchant' ? 'bg-white text-[#0D2444] shadow-sm' : 'text-slate-500'
+              }">Merchant</button>
+              <button onclick="setAccountMode('customer')" class="px-2.5 py-1 rounded-full transition ${
+                state.accountMode === 'customer' ? 'bg-white text-[#0D2444] shadow-sm' : 'text-slate-500'
+              }">Customer</button>
+            </div>
+          `;
+        } else if (state.activeTab === 'cashbook') {
+          subtitle = `Daily Cashbook & Register • ID: ${esc(state.profile.shortId)}`;
+          rightControls = `
+            <div class="flex items-center gap-1.5">
+              <button onclick="exportCashbookPDF()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[#0D2444] text-[12px] font-extrabold flex items-center gap-1 active:scale-95">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                <span>PDF</span>
+              </button>
+              <button onclick="exportCashbookCSV()" class="px-2.5 py-1.5 rounded-lg bg-[#15803D] text-white text-[12px] font-extrabold flex items-center gap-1 shadow-sm active:scale-95">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                <span>XLS</span>
+              </button>
+            </div>
+          `;
+        } else if (state.activeTab === 'wallet') {
+          subtitle = state.walletSubView === 'recharge'
+            ? `Recharge & Bill Payments • ID: ${esc(state.profile.shortId)}`
+            : `Bank Balance & Accounts • ID: ${esc(state.profile.shortId)}`;
+          rightControls = `
+            <div class="flex items-center gap-1.5">
+              <button onclick="openNotificationsModal()" class="relative w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-100">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold flex items-center justify-center">${state.notifications.length}</span>
+              </button>
+              <button onclick="toggleWalletSubView()" title="Switch Recharge / Bank Balance" class="w-9 h-9 rounded-full bg-[#0D2444] border border-[#D4AF37] text-[#F3D06B] flex items-center justify-center">
+                <i data-lucide="${state.walletSubView === 'recharge' ? 'landmark' : 'wallet'}" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+        } else if (state.activeTab === 'refer') {
+          subtitle = `Refer & Earn • Rewards Program • ID: ${esc(state.profile.shortId)}`;
+          rightControls = `
+            <div class="flex items-center gap-1.5">
+              <button onclick="openQuickGuideModal()" class="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-100">
+                <i data-lucide="info" class="w-4 h-4"></i>
+              </button>
+              <button onclick="openNotificationsModal()" class="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-100">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+        } else if (state.activeTab === 'settings') {
+          subtitle = `Account Settings & Business Profile • ID: ${esc(state.profile.shortId)}`;
+          rightControls = `
+            <div class="flex items-center gap-1.5">
+              <button onclick="openQuickGuideModal()" class="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-100">
+                <i data-lucide="help-circle" class="w-4 h-4"></i>
+              </button>
+              <button onclick="openNotificationsModal()" class="w-9 h-9 rounded-full border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-100">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+        }
+
+        header.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${getKPShieldSVG(40)}
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <h1 class="text-[20px] font-extrabold text-[#0F172A] tracking-tight leading-none truncate">KhataBook Pro</h1>
+                  ${state.activeTab === 'settings' ? '<span class="text-[#D4AF37] text-[16px]">✦</span>' : ''}
+                </div>
+                <p class="text-[12px] font-medium text-slate-500 mt-1 truncate">${subtitle}</p>
+              </div>
+            </div>
+            <div class="shrink-0">${rightControls}</div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // RENDER BOTTOM NAVIGATION BAR (EXACT 5 TABS)
+      // -----------------------------------------------------------------------
+      function renderBottomNav() {
+        const nav = document.getElementById('appBottomNav');
+        const tabs = [
+          { id: 'khata', label: 'Khata', icon: 'book-open' },
+          { id: 'cashbook', label: 'Cashbook', icon: 'receipt' },
+          { id: 'wallet', label: 'Wallet', icon: 'wallet' },
+          { id: 'refer', label: 'Refer', icon: 'users' },
+          { id: 'settings', label: 'Settings', icon: 'settings' }
+        ];
+
+        nav.innerHTML = tabs.map((t) => {
+          const active = state.activeTab === t.id;
+          return `
+            <button onclick="switchMainTab('${t.id}')" class="flex flex-col items-center justify-center gap-1 py-0.5 transition active:scale-95">
+              <div class="w-12 h-10 sm:w-13 sm:h-11 rounded-2xl flex items-center justify-center transition ${
+                active ? 'nav-pill-3d-active' : 'nav-pill-3d-idle hover:bg-slate-50'
+              }">
+                <i data-lucide="${t.icon}" class="w-6 h-6 stroke-[2.3]"></i>
+              </div>
+              <span class="text-[14px] leading-none tracking-tight ${
+                active ? 'font-black text-[#102F5E]' : 'font-extrabold text-slate-700'
+              }">${t.label}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // -----------------------------------------------------------------------
+      // RENDER SCREEN 1: KHATA & LEDGER DASHBOARD (1000227567.png)
+      // -----------------------------------------------------------------------
+      function renderKhataScreen() {
+        const summary = getKhataSummary();
+        const customers = state.parties.filter((p) => p.type === 'customer');
+        const suppliers = state.parties.filter((p) => p.type === 'supplier');
+
+        // Individual Party Ledger Detail View
+        if (state.selectedPartyId) {
+          const party = state.parties.find((p) => p.id === state.selectedPartyId);
+          if (!party) {
+            state.selectedPartyId = null;
+          } else {
+            const bal = summary.balances[party.id] || 0;
+            const q = state.partyTxSearch.trim().toLowerCase();
+            const entries = state.ledger
+              .filter((e) => e.partyId === party.id)
+              .filter((e) => !q || e.desc.toLowerCase().includes(q) || (e.notes && e.notes.toLowerCase().includes(q)) || e.date.includes(q));
+
+            return `
+              <div class="p-3.5 space-y-3">
+                <div class="navy-gold-card rounded-2xl p-4 text-white">
+                  <div class="flex items-center justify-between gap-2 relative z-10">
+                    <button onclick="closePartyDetail()" class="p-2 rounded-xl bg-white/10 text-[#F3D06B]">
+                      <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <div class="flex-1 min-w-0 px-1">
+                      <span class="text-[12px] font-bold uppercase text-[#F3D06B]">${party.type === 'customer' ? 'Customer Ledger' : 'Supplier Ledger'}</span>
+                      <h2 class="text-[20px] font-extrabold truncate">${esc(party.name)}</h2>
+                      <p class="text-[14px] text-slate-300">${esc(party.phone)}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="openPartyModal('edit', '${party.type}', '${party.id}')" class="p-2 rounded-xl bg-white/10 text-[#F3D06B]" title="Edit Party">
+                        <i data-lucide="edit-3" class="w-4 h-4"></i>
+                      </button>
+                      <button onclick="confirmDeleteParty('${party.id}')" class="p-2 rounded-xl bg-red-500/20 text-red-300" title="Delete Party">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="mt-3 pt-3 border-t border-[#D4AF37]/30 flex items-center justify-between gap-2 relative z-10">
+                    <div>
+                      <p class="text-[13px] text-slate-300">Net Balance</p>
+                      <p class="rupee-hero text-[36px] ${bal > 0 ? 'text-emerald-300' : bal < 0 ? 'text-rose-300' : 'text-white'}">
+                        ₹${fmtINR(Math.abs(bal))}
+                      </p>
+                      <p class="text-[13px] font-bold text-[#F3D06B]">
+                        ${bal > 0 ? 'You Will Collect' : bal < 0 ? 'You Will Pay' : 'Settled'}
+                      </p>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                      <button onclick="openPartyStatementModal('${party.id}')" class="px-3 py-2 rounded-xl bg-white/10 border border-[#D4AF37]/60 text-[#F3D06B] text-[14px] font-bold flex items-center gap-1.5">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        <span>PDF Statement</span>
+                      </button>
+                      <button onclick="sharePartyWhatsApp('${party.id}')" class="px-3 py-2 rounded-xl bg-[#15803D] text-white text-[14px] font-bold flex items-center gap-1.5">
+                        <i data-lucide="share-2" class="w-4 h-4"></i>
+                        <span>Share</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="relative">
+                  <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                  <input type="text" value="${esc(state.partyTxSearch)}" oninput="updatePartyTxSearch(this.value)"
+                    placeholder="Search transactions by item, note, or date..."
+                    class="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-300 rounded-xl text-[16px]" />
+                </div>
+
+                <div class="space-y-2 pb-16">
+                  ${entries.length === 0 ? `<div class="bg-white rounded-2xl p-6 text-center text-[16px] text-slate-500">No ledger transactions found.</div>` : entries.map((e) => `
+                    <div class="bg-white rounded-2xl p-3.5 border border-slate-200 flex items-center justify-between gap-2 shadow-sm">
+                      <div class="min-w-0">
+                        <span class="px-2 py-0.5 rounded text-[12px] font-extrabold ${e.type === 'gave' ? 'bg-red-50 text-[#DC2626]' : 'bg-green-50 text-[#15803D]'}">
+                          ${e.type === 'gave' ? 'YOU GAVE' : 'YOU GOT'} • ${esc(e.date)}
+                        </span>
+                        <p class="text-[17px] font-bold text-slate-900 mt-1">${esc(e.desc)}</p>
+                        ${e.notes ? `<p class="text-[14px] text-slate-500">Note: ${esc(e.notes)}</p>` : ''}
+                      </div>
+                      <p class="rupee-hero text-[26px] shrink-0 ${e.type === 'gave' ? 'text-[#DC2626]' : 'text-[#15803D]'}">
+                        ${e.type === 'gave' ? '-' : '+'}₹${fmtINR(e.amount)}
+                      </p>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="sticky bottom-2 grid grid-cols-2 gap-2.5">
+                  <button onclick="openLedgerTxModal('${party.id}', 'gave')" class="py-3.5 rounded-2xl bg-[#DC2626] text-white font-extrabold text-[17px] shadow-lg flex items-center justify-center gap-1.5">
+                    <i data-lucide="minus" class="w-5 h-5"></i>
+                    <span>YOU GAVE ₹</span>
+                  </button>
+                  <button onclick="openLedgerTxModal('${party.id}', 'got')" class="py-3.5 rounded-2xl bg-[#15803D] text-white font-extrabold text-[17px] shadow-lg flex items-center justify-center gap-1.5">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                    <span>YOU GOT ₹</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        const q = state.partySearch.trim().toLowerCase();
+        const visibleList = state.parties
+          .filter((p) => p.type === state.partyTab)
+          .filter((p) => !q || p.name.toLowerCase().includes(q) || p.phone.toLowerCase().includes(q));
+
+        const avatarBg = ['bg-[#1E3A8A] text-white', 'bg-[#0D2444] text-[#F3D06B]', 'bg-[#334155] text-white', 'bg-[#14532D] text-white'];
+
+        return `
+          <div class="p-2.5 space-y-2">
+            <!-- Hero Navy & Gold Card: YOU WILL COLLECT (Compact Height + 3D Depth) -->
+            <div class="navy-gold-card rounded-2xl px-3.5 py-2.5 text-center text-white">
+              <div class="relative z-10">
+                <p class="text-[13px] font-bold tracking-wider uppercase text-[#E5C158]">YOU WILL COLLECT</p>
+                <p class="rupee-hero text-[38px] text-white mt-0.5">₹${fmtINR(summary.collect)}</p>
+                <p class="text-[12px] font-medium text-slate-300 mt-0.5">${customers.length} Customers • ${suppliers.length} Suppliers</p>
+              </div>
+            </div>
+
+            <!-- White Card: YOU WILL PAY (Compact Height + 3D Depth) -->
+            <div class="bg-white card-3d rounded-2xl px-3.5 py-2 border border-slate-200 text-center">
+              <p class="text-[13px] font-bold tracking-wider uppercase text-slate-600">YOU WILL PAY</p>
+              <p class="rupee-hero text-[32px] text-[#102F5E]">₹${fmtINR(summary.pay)}</p>
+            </div>
+
+            <!-- Dual Cards: TODAY'S GOT & TODAY'S GIVE -->
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-white card-3d rounded-2xl px-3 py-2 border border-slate-200">
+                <p class="text-[12px] font-extrabold uppercase text-[#15803D]">TODAY'S GOT:</p>
+                <p class="rupee-hero text-[25px] text-[#15803D] mt-0.5">₹${fmtINR(summary.todaysGot)}</p>
+              </div>
+              <div class="bg-white card-3d rounded-2xl px-3 py-2 border border-slate-200">
+                <p class="text-[12px] font-extrabold uppercase text-[#DC2626]">TODAY'S GIVE:</p>
+                <p class="rupee-hero text-[25px] text-[#DC2626] mt-0.5">₹${fmtINR(summary.todaysGive)}</p>
+              </div>
+            </div>
+
+            <!-- Underline Tabs: Customers | Suppliers -->
+            <div class="bg-white card-3d rounded-2xl border border-slate-200 grid grid-cols-2 overflow-hidden">
+              <button onclick="setPartyTab('customer')" class="py-2 text-[15px] font-extrabold border-b-[3px] transition ${
+                state.partyTab === 'customer' ? 'border-[#102F5E] text-[#102F5E] bg-slate-50/70' : 'border-transparent text-slate-500'
+              }">Customers (${customers.length})</button>
+              <button onclick="setPartyTab('supplier')" class="py-2 text-[15px] font-extrabold border-b-[3px] transition ${
+                state.partyTab === 'supplier' ? 'border-[#102F5E] text-[#102F5E] bg-slate-50/70' : 'border-transparent text-slate-500'
+              }">Suppliers (${suppliers.length})</button>
+            </div>
+
+            <!-- Search + 3D Pill "+ Add Customer / Supplier" Button -->
+            <div class="flex items-center gap-2">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" value="${esc(state.partySearch)}" oninput="updatePartySearch(this.value)"
+                  placeholder="Search ${state.partyTab}..."
+                  class="w-full pl-9 pr-3 py-2 bg-white card-3d border border-slate-300 rounded-full text-[15px] font-medium focus:outline-none focus:border-[#102F5E]" />
+              </div>
+              <button onclick="openPartyModal('add', '${state.partyTab}')"
+                class="btn-3d-navy px-3.5 py-2 rounded-full text-white font-bold text-[14px] flex items-center gap-1 shrink-0">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>${state.partyTab === 'customer' ? 'Add Customer' : 'Add Supplier'}</span>
+              </button>
+            </div>
+
+            <!-- Party Rows -->
+            <div class="bg-white card-3d rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+              ${visibleList.length === 0 ? `
+                <div class="p-4 text-center text-[15px] text-slate-500">No ${state.partyTab}s matching "${esc(state.partySearch)}".</div>
+              ` : visibleList.map((p, idx) => {
+                const bal = summary.balances[p.id] || 0;
+                const initials = p.name.split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+                return `
+                  <button onclick="openPartyDetail('${p.id}')" class="w-full px-3 py-2.5 flex items-center justify-between gap-2.5 hover:bg-slate-50 transition text-left">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-[15px] shrink-0 shadow ${avatarBg[idx % avatarBg.length]}">
+                        ${esc(initials)}
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-[16px] font-bold text-slate-900 truncate">${esc(p.name)}</p>
+                        <p class="text-[12px] text-slate-500 truncate">${esc(p.phone)}</p>
+                      </div>
+                    </div>
+                    <p class="rupee-hero text-[22px] shrink-0 ${bal > 0 ? 'text-[#15803D]' : bal < 0 ? 'text-[#DC2626]' : 'text-slate-500'}">
+                      ${bal > 0 ? `+₹${fmtINR(bal)}` : bal < 0 ? `-₹${fmtINR(Math.abs(bal))}` : '₹0'}
+                    </p>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Floating 3D Customer Give Action Button Positioned Above Bottom Nav -->
+            <div class="sticky bottom-2 z-20 flex justify-end pt-1 pointer-events-none">
+              <button onclick="openFloatingCustomerGiveModal()"
+                class="pointer-events-auto btn-3d-navy border-2 border-[#D4AF37] text-[#F3D06B] px-4 py-2.5 rounded-full font-extrabold text-[15px] flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full gold-gradient-btn text-[#0D2444] font-black text-[16px] flex items-center justify-center leading-none">+</span>
+                <span>Customer Give</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // RENDER SCREEN 2: DAILY CASHBOOK (1000227568.png)
+      // -----------------------------------------------------------------------
+      function renderCashbookScreen() {
+        const cb = getCashbookSummary();
+        const q = state.cashbookSearch.trim().toLowerCase();
+        const filtered = state.cashbook
+          .filter((item) => {
+            if (state.cashbookFilter === 'Cash') return item.mode === 'Cash';
+            if (state.cashbookFilter === 'UPI / Online') return item.mode === 'UPI / Online';
+            if (state.cashbookFilter === 'Expenses') return item.type === 'out';
+            return true;
+          })
+          .filter((item) => !q || item.title.toLowerCase().includes(q) || item.category.toLowerCase().includes(q));
+
+        const pills = [
+          { id: 'All', label: `All (${state.cashbook.length})` },
+          { id: 'Cash', label: `Cash (${state.cashbook.filter((c) => c.mode === 'Cash').length})` },
+          { id: 'UPI / Online', label: `UPI / Online (${state.cashbook.filter((c) => c.mode === 'UPI / Online').length})` },
+          { id: 'Expenses', label: 'Expenses' }
+        ];
+
+        return `
+          <div class="p-2.5 space-y-2">
+            <!-- Hero Navy & Gold Card: TOTAL CASH IN HAND -->
+            <div class="navy-gold-card rounded-2xl px-3.5 py-2.5 text-center text-white">
+              <div class="relative z-10">
+                <p class="text-[13px] font-bold tracking-wider uppercase text-[#E5C158]">TOTAL CASH IN HAND</p>
+                <p class="rupee-hero text-[36px] text-[#F3D06B] mt-0.5">₹${fmtINR(cb.totalHand, 2)}</p>
+                <p class="text-[12px] font-medium text-slate-200 mt-0.5">Opening Balance: ₹${fmtINR(state.openingCashBalance)} • Drawer: ₹${fmtINR(cb.drawer)} • UPI: ₹${fmtINR(cb.digital)}</p>
+              </div>
+            </div>
+
+            <!-- 3D Green CASH IN (+) & 3D Red CASH OUT (-) Cards -->
+            <div class="grid grid-cols-2 gap-2">
+              <div class="btn-3d-green rounded-2xl px-3 py-2 text-white">
+                <div class="flex items-center justify-between">
+                  <span class="text-[12px] font-extrabold uppercase">CASH IN (+):</span>
+                  <i data-lucide="trending-up" class="w-4 h-4"></i>
+                </div>
+                <p class="rupee-hero text-[25px] mt-0.5">₹${fmtINR(cb.cashIn)}</p>
+                <p class="text-[11px] text-emerald-100">${cb.inCount} transactions</p>
+              </div>
+
+              <div class="btn-3d-red rounded-2xl px-3 py-2 text-white">
+                <div class="flex items-center justify-between">
+                  <span class="text-[12px] font-extrabold uppercase">CASH OUT (-):</span>
+                  <i data-lucide="trending-down" class="w-4 h-4"></i>
+                </div>
+                <p class="rupee-hero text-[25px] mt-0.5">₹${fmtINR(cb.cashOut)}</p>
+                <p class="text-[11px] text-rose-100">${cb.outCount} expenses</p>
+              </div>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              ${pills.map((p) => `
+                <button onclick="setCashbookFilter('${p.id}')" class="px-3 py-1 rounded-full text-[13px] font-bold border whitespace-nowrap transition ${
+                  state.cashbookFilter === p.id
+                    ? 'btn-3d-navy text-white border-[#102F5E]'
+                    : 'bg-white card-3d text-slate-700 border-slate-300'
+                }">${p.label}</button>
+              `).join('')}
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" value="${esc(state.cashbookSearch)}" oninput="updateCashbookSearch(this.value)"
+                placeholder="Search cashbook entries..."
+                class="w-full pl-9 pr-3 py-2 bg-white card-3d border border-slate-300 rounded-xl text-[15px] focus:outline-none focus:border-[#102F5E]" />
+            </div>
+
+            <!-- Cashbook Entries List -->
+            <div class="bg-white card-3d rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+              ${filtered.map((item) => `
+                <div class="px-3 py-2 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-[15px] font-bold text-slate-900 truncate">${esc(item.title)}</p>
+                    <p class="text-[11px] text-slate-500">${esc(item.mode)} • ${esc(item.time)}</p>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <p class="rupee-hero text-[21px] ${item.type === 'in' ? 'text-[#15803D]' : 'text-[#DC2626]'}">
+                      ${item.type === 'in' ? '+' : '-'}₹${fmtINR(item.amount)}
+                    </p>
+                    <button onclick="deleteCashbookItem('${item.id}')" title="Delete" class="p-1 rounded-lg text-slate-400 hover:text-[#DC2626]">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- 3D Dual Action Buttons: + CASH IN & - CASH OUT -->
+            <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+              <button onclick="openCashbookModal('in')" class="btn-3d-green py-3 rounded-2xl text-white font-extrabold text-[16px] flex items-center justify-center gap-1.5">
+                <i data-lucide="plus" class="w-5 h-5"></i>
+                <span>CASH IN</span>
+              </button>
+              <button onclick="openCashbookModal('out')" class="btn-3d-red py-3 rounded-2xl text-white font-extrabold text-[16px] flex items-center justify-center gap-1.5">
+                <i data-lucide="minus" class="w-5 h-5"></i>
+                <span>CASH OUT</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // RENDER SCREEN 3 & 4: WALLET (RECHARGE & BILLS + BANK BALANCE CHECK)
+      // -----------------------------------------------------------------------
+      function renderWalletScreen() {
+        const subSwitcher = `
+          <div class="bg-white card-3d p-1 rounded-2xl border border-slate-200 grid grid-cols-2 gap-1">
+            <button onclick="setWalletSubView('recharge')" class="py-1.5 rounded-xl text-[14px] font-extrabold transition ${
+              state.walletSubView === 'recharge' ? 'btn-3d-navy text-[#F3D06B] border border-[#D4AF37]' : 'text-slate-600'
+            }">Recharge & Bills</button>
+            <button onclick="setWalletSubView('banks')" class="py-1.5 rounded-xl text-[14px] font-extrabold transition ${
+              state.walletSubView === 'banks' ? 'btn-3d-navy text-[#F3D06B] border border-[#D4AF37]' : 'text-slate-600'
+            }">Bank Balance Check</button>
+          </div>
+        `;
+
+        // SUB-VIEW A: RECHARGE & BILL PAYMENTS (1000227569.png)
+        if (state.walletSubView === 'recharge') {
+          const services = [
+            { label: 'Mobile', icon: 'smartphone', color: 'text-[#102F5E]' },
+            { label: 'DTH', icon: 'tv', color: 'text-[#1D4ED8]' },
+            { label: 'Electricity', icon: 'zap', color: 'text-[#D4AF37]' },
+            { label: 'Broadband', icon: 'wifi', color: 'text-[#102F5E]' },
+            { label: 'Fastag', icon: 'car', color: 'text-[#102F5E]' },
+            { label: 'Gas Cylinder', icon: 'flame', color: 'text-[#DC2626]' },
+            { label: 'Credit Card', icon: 'credit-card', color: 'text-[#102F5E]' },
+            { label: 'More Bills', icon: 'layout-grid', color: 'text-slate-600' }
+          ];
+
+          return `
+            <div class="p-2.5 space-y-2">
+              ${subSwitcher}
+
+              <!-- Navy & Gold WALLET BALANCE Card -->
+              <div class="navy-gold-card rounded-2xl px-3.5 py-2.5 text-white">
+                <div class="relative z-10 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="text-[12px] font-bold tracking-wider uppercase text-[#E5C158]">WALLET BALANCE</p>
+                    <p class="rupee-hero text-[36px] text-white mt-0.5">₹${fmtINR(state.walletBalance, 2)}</p>
+                  </div>
+                  <button onclick="openAddMoneyModal()" class="btn-3d-gold px-3 py-2 rounded-xl font-extrabold text-[14px] shrink-0">
+                    + Add Money
+                  </button>
+                </div>
+
+                <div class="relative z-10 mt-2 pt-2 border-t border-white/15 space-y-1 text-[13px]">
+                  <div class="flex items-center justify-between">
+                    <span class="flex items-center gap-1.5 text-slate-200 font-semibold">
+                      <i data-lucide="gift" class="w-3.5 h-3.5 text-[#F3D06B]"></i>
+                      Fast Rewards: <strong class="text-white">${fmtINR(state.fastRewardsPts)} pts</strong>
+                    </span>
+                    <button onclick="redeemRewardPoints()" class="text-[12px] font-bold text-[#F3D06B] underline">Redeem Pts</button>
+                  </div>
+                  <div class="flex items-center justify-between text-slate-300">
+                    <span>Today's Spent: <strong class="text-white">₹${fmtINR(state.todaysSpentBaseline)}</strong></span>
+                    <button onclick="openCashbackWithdrawModal()" class="text-emerald-300 font-bold underline">Monthly Cashback: ₹${fmtINR(state.monthlyCashback)}</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RECHARGE & UTILITIES 4x2 Compact 3D Grid -->
+              <div>
+                <h2 class="text-[14px] font-extrabold uppercase tracking-wide text-[#0F172A] mb-1.5">RECHARGE & UTILITIES</h2>
+                <div class="grid grid-cols-4 gap-1.5">
+                  ${services.map((s) => `
+                    <button onclick="openBillCheckoutModal('${s.label}')" class="bg-white card-3d rounded-xl py-2 px-1.5 border border-slate-200 hover:border-[#D4AF37] flex flex-col items-center justify-center gap-1">
+                      <i data-lucide="${s.icon}" class="w-5 h-5 ${s.color}"></i>
+                      <span class="text-[12px] font-bold text-slate-800 text-center leading-tight">${s.label}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- UPCOMING & RECENT BILLS -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <h2 class="text-[14px] font-extrabold uppercase tracking-wide text-[#0F172A]">UPCOMING & RECENT BILLS</h2>
+                  <button onclick="openLatestReceiptModal()" class="text-[12px] font-bold text-[#102F5E] underline">Receipts (${state.receipts.length})</button>
+                </div>
+
+                <div class="bg-white card-3d rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+                  ${state.upcomingBills.map((b) => `
+                    <div class="px-3 py-2 flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <div style="background:${b.color}" class="w-9 h-9 rounded-xl text-white font-extrabold text-[9px] flex items-center justify-center text-center px-1 shrink-0 shadow">
+                          ${esc(b.badge)}
+                        </div>
+                        <div class="min-w-0">
+                          <p class="text-[15px] font-bold text-slate-900 truncate">${esc(b.provider)}</p>
+                          <p class="text-[12px] text-slate-500 truncate">ID: ${esc(b.number)}</p>
+                        </div>
+                      </div>
+                      <div class="text-right shrink-0">
+                        <p class="rupee-hero text-[20px] text-slate-900">₹${fmtINR(b.amount)}</p>
+                        ${b.status === 'Paid'
+                          ? `<button onclick="openLatestReceiptModal()" class="text-[12px] font-extrabold text-[#15803D]">Paid • Receipt</button>`
+                          : `<button onclick="openBillCheckoutModal('${b.service}', '${esc(b.provider)}', '${esc(b.number)}', '${b.amount}', '${b.id}')" class="text-[12px] font-extrabold text-[#A67C1E] hover:underline">${esc(b.status)}</button>`
+                        }
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Promo Strip -->
+              ${state.showPromoBanner ? `
+                <div class="bg-[#FDF6E3] card-3d border border-[#D4AF37] rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                  <p class="text-[13px] font-extrabold text-[#102F5E]">UP TO ₹50 CASHBACK • Code: <span class="text-[#A67C1E]">FIRSTBILL</span></p>
+                  <button onclick="dismissPromoBanner()" class="text-slate-500 hover:text-slate-900">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        // SUB-VIEW B: BANK BALANCE CHECK (1000227570.png)
+        const totalBank = state.banks.reduce((sum, b) => sum + (b.hidden ? 0 : b.balance), 0);
+
+        return `
+          <div class="p-2.5 space-y-2">
+            ${subSwitcher}
+
+            <!-- Navy & Gold TOTAL BANK BALANCE Card -->
+            <div class="navy-gold-card rounded-2xl px-3.5 py-2.5 text-center text-white">
+              <div class="relative z-10">
+                <p class="text-[12px] font-bold tracking-wider uppercase text-[#E5C158]">TOTAL BANK BALANCE</p>
+                <p class="rupee-hero text-[36px] text-white mt-0.5">₹${fmtINR(totalBank, 2)}</p>
+                <p class="text-[12px] font-bold text-emerald-400">+12.4% • ${state.banks.length} Linked Accounts</p>
+
+                <div class="mt-2.5 grid grid-cols-2 gap-2">
+                  <button onclick="openBankPinModal('all')" class="bg-white card-3d py-2 rounded-xl text-[#102F5E] font-extrabold text-[14px]">
+                    Check Live Balance
+                  </button>
+                  <button onclick="openAddBankModal()" class="btn-3d-navy border border-[#D4AF37] py-2 rounded-xl text-[#F3D06B] font-extrabold text-[14px]">
+                    + Add New Bank
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Quick Action 3D Cards Row -->
+            <div class="grid grid-cols-4 gap-1.5">
+              <button onclick="openBankPinModal('all')" class="bg-white card-3d rounded-xl py-2 px-1 border border-slate-200 flex flex-col items-center gap-1 text-center">
+                <div class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-[#102F5E]"><i data-lucide="refresh-cw" class="w-4 h-4"></i></div>
+                <span class="text-[11px] font-bold text-slate-800 leading-tight">Check Balance</span>
+              </button>
+              <button onclick="openMiniStatementModal('${state.banks[0].id}')" class="bg-white card-3d rounded-xl py-2 px-1 border border-slate-200 flex flex-col items-center gap-1 text-center">
+                <div class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-[#102F5E]"><i data-lucide="file-text" class="w-4 h-4"></i></div>
+                <span class="text-[11px] font-bold text-slate-800 leading-tight">Statement</span>
+              </button>
+              <button onclick="openBankTransferModal('transfer')" class="bg-white card-3d rounded-xl py-2 px-1 border border-slate-200 flex flex-col items-center gap-1 text-center">
+                <div class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-[#102F5E]"><i data-lucide="arrow-left-right" class="w-4 h-4"></i></div>
+                <span class="text-[11px] font-bold text-slate-800 leading-tight">Transfer</span>
+              </button>
+              <button onclick="openBankTransferModal('self')" class="bg-white card-3d rounded-xl py-2 px-1 border border-slate-200 flex flex-col items-center gap-1 text-center">
+                <div class="w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-[#102F5E]"><i data-lucide="send" class="w-4 h-4"></i></div>
+                <span class="text-[11px] font-bold text-slate-800 leading-tight">Self Transfer</span>
+              </button>
+            </div>
+
+            <!-- LINKED BANK ACCOUNTS -->
+            <div class="bg-white card-3d rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+              ${state.banks.map((b) => `
+                <div class="px-3 py-2 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <div style="background:${b.color}" class="w-9 h-9 rounded-full text-white font-extrabold text-[10px] flex items-center justify-center shrink-0 shadow">${esc(b.code)}</div>
+                    <div class="min-w-0">
+                      <p class="text-[15px] font-bold text-slate-900 truncate">${esc(b.bankName)}</p>
+                      <p class="text-[12px] text-slate-500">•••• ${esc(b.last4)}</p>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <p class="rupee-hero text-[20px] text-slate-900">${b.hidden ? '₹- - - -' : `₹${fmtINR(b.balance, 2)}`}</p>
+                    <div class="flex items-center justify-end gap-1.5 mt-0.5">
+                      <button onclick="openBankPinModal('${b.id}')" class="px-2 py-0.5 rounded border border-slate-300 text-[11px] font-bold text-slate-800">Check</button>
+                      <button onclick="openMiniStatementModal('${b.id}')" class="px-2 py-0.5 rounded border border-slate-300 text-[11px] font-bold text-slate-800">Mini</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- SMART TOOLS -->
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="openSmartToolsModal('Missed Call Balance Check')" class="bg-white card-3d rounded-xl p-2 border border-slate-200 flex items-center gap-1.5 text-left">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-[#102F5E] shrink-0"></i>
+                <span class="text-[11px] font-bold text-slate-800 leading-tight">Missed Call</span>
+              </button>
+              <button onclick="openSmartToolsModal('SMS Balance Enquiry')" class="bg-white card-3d rounded-xl p-2 border border-slate-200 flex items-center gap-1.5 text-left">
+                <i data-lucide="message-square" class="w-3.5 h-3.5 text-[#102F5E] shrink-0"></i>
+                <span class="text-[11px] font-bold text-slate-800 leading-tight">SMS Enquiry</span>
+              </button>
+              <button onclick="openSmartToolsModal('Secure UPI Multi-Bank')" class="bg-white card-3d rounded-xl p-2 border border-slate-200 flex items-center gap-1.5 text-left">
+                <i data-lucide="landmark" class="w-3.5 h-3.5 text-[#102F5E] shrink-0"></i>
+                <span class="text-[11px] font-bold text-slate-800 leading-tight">Multi-Bank UPI</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // RENDER SCREEN 5: REFER & REWARDS (1000227571.png)
+      // -----------------------------------------------------------------------
+      function renderReferScreen() {
+        const pct = Math.min(100, Math.round((state.silverProgress / 25) * 100) + 20);
+        return `
+          <div class="p-2.5 space-y-2">
+            <!-- Navy & Gold TOTAL REFERRAL EARNINGS Card -->
+            <div class="navy-gold-card rounded-2xl px-3.5 py-2.5 text-center text-white">
+              <div class="relative z-10">
+                <p class="text-[12px] font-bold tracking-wider uppercase text-[#E5C158]">TOTAL REFERRAL EARNINGS</p>
+                <p class="rupee-hero text-[36px] text-[#F3D06B] mt-0.5">₹${fmtINR(state.referralEarnings, 2)}</p>
+                <button onclick="openReferWithdrawModal()" class="btn-3d-gold mt-2 px-5 py-2 rounded-xl font-extrabold text-[15px]">
+                  Withdraw to Bank
+                </button>
+                <p class="text-[12px] text-slate-200 mt-2">
+                  Refers: <strong>${state.successfulRefers}</strong> • Pending: <strong>${state.pendingInvites}</strong> • Points: <strong>${fmtINR(state.bonusPoints)} pts</strong>
+                </p>
+              </div>
+            </div>
+
+            <!-- REFER A BUSINESS & EARN ₹500 -->
+            <div class="bg-white card-3d rounded-2xl p-3 border-2 border-[#D4AF37]/70 text-center space-y-2">
+              <h2 class="text-[16px] font-extrabold text-[#0F172A]">REFER A BUSINESS & EARN ₹500</h2>
+              <p class="text-[12px] text-slate-600 leading-snug">
+                Earn ₹500 per merchant first transaction. Friend gets ₹100!
+              </p>
+
+              <div class="border-2 border-dashed border-slate-300 bg-[#F4F6FA] rounded-xl py-1.5 px-3 flex items-center justify-center gap-3">
+                <span class="text-[19px] font-extrabold tracking-wider text-[#102F5E]">${esc(state.profile.referralCode)}</span>
+                <button onclick="copyReferralCode()" class="flex items-center gap-1 text-[13px] font-bold text-[#102F5E] underline">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Copy Code</span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="shareReferralWhatsApp()" class="btn-3d-green py-2 rounded-xl text-white font-extrabold text-[13px] flex items-center justify-center gap-1">
+                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                  <span>WhatsApp</span>
+                </button>
+                <button onclick="openInviteBusinessModal()" class="btn-3d-gold py-2 rounded-xl font-extrabold text-[13px] flex items-center justify-center gap-1">
+                  <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                  <span>Invite Merchant</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- YOUR REWARDS & SCRATCH CARDS -->
+            <div class="grid grid-cols-3 gap-1.5">
+              ${state.scratchCards.map((c) => `
+                <button onclick="scratchRewardCard('${c.id}')" class="card-3d rounded-2xl p-2.5 border-2 border-[#D4AF37] text-left min-h-[76px] flex flex-col justify-between ${
+                  c.scratched ? 'bg-[#102F5E] text-white' : 'bg-gradient-to-br from-[#132E54] via-[#1E3A8A] to-[#94A3B8] text-white'
+                }">
+                  <span class="text-[11px] font-bold text-slate-200 leading-tight">${c.scratched ? 'Cashback Won!' : esc(c.title)}</span>
+                  <span class="rupee-hero text-[21px] text-[#F3D06B]">₹${fmtINR(c.amount)}</span>
+                  <span class="text-[10px] text-slate-300 leading-tight">${esc(c.sub)}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Progress Milestone -->
+            <div class="bg-white card-3d rounded-2xl px-3 py-2 border border-slate-200">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[14px] font-extrabold text-[#0F172A]">${state.silverProgress}/10 Refers to Silver Badge</span>
+                <span class="text-[12px] font-bold text-[#A67C1E]">+₹500</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div style="width:${pct}%" class="h-full bg-[#102F5E] rounded-full"></div>
+              </div>
+            </div>
+
+            <!-- Referral History List -->
+            <div class="bg-white card-3d rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+              ${state.referrals.map((r) => `
+                <div class="px-3 py-2 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="text-[15px] font-bold text-slate-900">${esc(r.name)}</p>
+                    <p class="text-[11px] text-slate-400">${esc(r.date)}</p>
+                  </div>
+                  ${r.status === 'Earned'
+                    ? `<span class="text-[15px] font-extrabold text-[#15803D] tabular-nums">+₹${fmtINR(r.amount)} Earned</span>`
+                    : `<span class="text-[12px] font-semibold text-slate-500">${esc(r.status)}</span>`
+                  }
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // RENDER SCREEN 6: ACCOUNT SETTINGS & BUSINESS PROFILE (1000227572.png)
+      // -----------------------------------------------------------------------
+      function renderSettingsScreen() {
+        return `
+          <div class="p-2.5 space-y-2">
+            <!-- Hero Navy & Gold Merchant Profile Card -->
+            <div class="navy-gold-card rounded-2xl p-3.5 text-white">
+              <div class="relative z-10 flex items-center gap-3">
+                <div class="relative shrink-0">
+                  <div class="w-14 h-14 rounded-full bg-white border-[3px] border-[#D4AF37] flex items-center justify-center text-[#102F5E] font-extrabold text-[21px] shadow">KP</div>
+                  <span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#D4AF37] text-[#102F5E] font-extrabold text-[11px] flex items-center justify-center border-2 border-[#102F5E]">✓</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h2 class="text-[17px] font-extrabold text-white tracking-tight truncate">${esc(state.profile.businessName)}</h2>
+                  <span class="inline-block mt-0.5 px-2 py-0.5 rounded bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[12px] font-bold text-[#F3D06B]">
+                    Merchant • Premium Pro Member
+                  </span>
+                  <p class="text-[12px] text-slate-300 mt-0.5">ID: ${esc(state.profile.merchantId)}</p>
+                </div>
+              </div>
+
+              <div class="relative z-10 mt-2.5 pt-2.5 border-t border-white/15 flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] text-slate-300 block">Plan:</span>
+                  <span class="text-[13px] font-bold text-[#F3D06B]">👑 ${esc(state.profile.planName)}</span>
+                </div>
+                <div>
+                  <span class="text-[11px] text-slate-300 block">Mobile:</span>
+                  <span class="text-[13px] font-bold text-white">${esc(state.profile.phone)}</span>
+                </div>
+                <button onclick="openSettingsModal('editProfile')" class="btn-3d-navy px-3 py-1.5 rounded-full border border-[#D4AF37] text-[#F3D06B] text-[12px] font-bold flex items-center gap-1 shrink-0">
+                  <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                  <span>Edit Profile</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Gold Membership Banner -->
+            <button onclick="openSettingsModal('membership')" class="gold-membership-bar w-full rounded-2xl px-3.5 py-2.5 text-left flex items-center gap-2.5">
+              <span class="text-[20px]">👑</span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[14px] font-extrabold text-[#FFF8DC]">PRO MEMBERSHIP ACTIVE 👑</p>
+                <p class="text-[12px] text-amber-100 truncate">Valid until ${esc(state.profile.planValidUntil)} • Renew / Manage</p>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-amber-100 shrink-0"></i>
+            </button>
+
+            <!-- BUSINESS & ACCOUNT -->
+            <div class="bg-white card-3d rounded-2xl border border-[#E5D7B3] overflow-hidden">
+              <div class="px-3.5 py-1.5 bg-[#FCFBF7] border-b border-slate-100">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">BUSINESS & ACCOUNT</span>
+              </div>
+              <div class="divide-y divide-slate-100">
+                <button onclick="openSettingsModal('businessDetails')" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left hover:bg-slate-50">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="building-2" class="w-5 h-5 text-[#102F5E] shrink-0"></i>
+                    <div class="min-w-0">
+                      <p class="text-[15px] font-bold text-slate-900">Business Details</p>
+                      <p class="text-[12px] text-slate-500 truncate">GSTIN, Address, Trade License</p>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                </button>
+
+                <button onclick="openSettingsModal('staff')" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left hover:bg-slate-50">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="users" class="w-5 h-5 text-[#102F5E] shrink-0"></i>
+                    <div class="min-w-0">
+                      <p class="text-[15px] font-bold text-slate-900">Staff & Permissions</p>
+                      <p class="text-[12px] text-slate-500 truncate">Manage staff access, multi-user login</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span class="px-2 py-0.5 rounded bg-[#FDF6E3] border border-[#D4AF37]/60 text-[11px] font-extrabold text-[#8E6D23]">${state.staff.length} Active</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                  </div>
+                </button>
+
+                <button onclick="openSettingsModal('banks')" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left hover:bg-slate-50">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="landmark" class="w-5 h-5 text-[#102F5E] shrink-0"></i>
+                    <div class="min-w-0">
+                      <p class="text-[15px] font-bold text-slate-900">Bank Accounts & UPI</p>
+                      <p class="text-[12px] text-slate-500 truncate">Linked accounts (${state.banks.length}), settlement UPI ID</p>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- SECURITY & PRIVACY -->
+            <div class="bg-white card-3d rounded-2xl border border-[#E5D7B3] overflow-hidden">
+              <div class="px-3.5 py-1.5 bg-[#FCFBF7] border-b border-slate-100">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">SECURITY & PRIVACY</span>
+              </div>
+              <div class="divide-y divide-slate-100">
+                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2.5">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="fingerprint" class="w-5 h-5 text-[#102F5E] shrink-0"></i>
+                    <div class="min-w-0">
+                      <p class="text-[15px] font-bold text-slate-900">App Lock & Biometrics</p>
+                      <p class="text-[12px] text-slate-500 truncate">Face ID / Fingerprint / PIN</p>
+                    </div>
+                  </div>
+                  <button onclick="toggleAppLock()" class="w-11 h-6 rounded-full p-0.5 transition flex items-center ${
+                    state.appLockEnabled ? 'bg-[#102F5E] justify-end' : 'bg-slate-300 justify-start'
+                  }">
+                    <span class="w-5 h-5 rounded-full bg-white shadow"></span>
+                  </button>
+                </div>
+
+                <button onclick="openSettingsModal('mpin')" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left hover:bg-slate-50">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="key-round" class="w-5 h-5 text-[#102F5E] shrink-0"></i>
+                    <div class="min-w-0">
+                      <p class="text-[15px] font-bold text-slate-900">Transaction PIN (M-PIN)</p>
+                      <p class="text-[12px] text-slate-500 truncate">Reset / Update transaction security</p>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                </button>
+
+                <button onclick="openSettingsModal('devices')" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left hover:bg-slate-50">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="smartphone" class="w-5 h-5 text-[#102F5E] shrink-0"></i>
+                    <div class="min-w-0">
+                      <p class="text-[15px] font-bold text-slate-900">Device Management</p>
+                      <p class="text-[12px] text-slate-500 truncate">Logged in devices & active sessions</p>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- PREFERENCES & UTILITIES -->
+            <div class="bg-white card-3d rounded-2xl border border-[#E5D7B3] overflow-hidden">
+              <div class="px-3.5 py-1.5 bg-[#FCFBF7] border-b border-slate-100">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">PREFERENCES & UTILITIES</span>
+              </div>
+              <div class="divide-y divide-slate-100">
+                <button onclick="openSettingsModal('language')" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left hover:bg-slate-50">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="globe" class="w-5 h-5 text-[#102F5E] shrink-0"></i>
+                    <div class="min-w-0">
+                      <p class="text-[15px] font-bold text-slate-900">Language</p>
+                      <p class="text-[12px] text-slate-500 truncate">${esc(state.language)} • हिन्दी, Hinglish, தமிழ்...</p>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                </button>
+
+                <button onclick="openSettingsModal('notifPrefs')" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left hover:bg-slate-50">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="bell" class="w-5 h-5 text-[#102F5E] shrink-0"></i>
+                    <div class="min-w-0">
+                      <p class="text-[15px] font-bold text-slate-900">Notification & SMS Alerts</p>
+                      <p class="text-[12px] text-slate-500 truncate">WhatsApp reminders, payment SMS, receipts</p>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                </button>
+
+                <button onclick="openSettingsModal('backup')" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left hover:bg-slate-50">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="cloud" class="w-5 h-5 text-[#102F5E] shrink-0"></i>
+                    <div class="min-w-0">
+                      <p class="text-[15px] font-bold text-slate-900">Auto-Backup & Data Sync</p>
+                      <p class="text-[12px] text-slate-500 truncate">Last backed up: ${esc(state.lastBackup)}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-[#15803D]">Synced</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- SUPPORT & LEGAL -->
+            <div class="bg-white card-3d rounded-2xl border border-[#E5D7B3] overflow-hidden">
+              <div class="px-3.5 py-1.5 bg-[#FCFBF7] border-b border-slate-100">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600">SUPPORT & LEGAL</span>
+              </div>
+              <div class="divide-y divide-slate-100">
+                <button onclick="openSettingsModal('support')" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left hover:bg-slate-50">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="headphones" class="w-5 h-5 text-[#102F5E] shrink-0"></i>
+                    <div class="min-w-0">
+                      <p class="text-[15px] font-bold text-slate-900">Help & Support (24x7)</p>
+                      <p class="text-[12px] text-slate-500 truncate">Chat, Call Support, Raise Ticket</p>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                </button>
+
+                <button onclick="openSettingsModal('legal')" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left hover:bg-slate-50">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="file-text" class="w-5 h-5 text-[#102F5E] shrink-0"></i>
+                    <div class="min-w-0">
+                      <p class="text-[15px] font-bold text-slate-900">Terms, Privacy & Licenses</p>
+                      <p class="text-[12px] text-slate-500 truncate">Version 4.8.2 (Pro)</p>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Logout Action -->
+            <button onclick="openSettingsModal('logout')" class="w-full py-3 text-[#DC2626] font-extrabold text-[16px] flex items-center justify-center gap-2 hover:bg-red-50 rounded-2xl transition">
+              <i data-lucide="log-out" class="w-5 h-5"></i>
+              <span>Logout</span>
+            </button>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // MASTER RENDER CONTROLLER
+      // -----------------------------------------------------------------------
+      function renderApp() {
+        renderHeader();
+        renderBottomNav();
+
+        const main = document.getElementById('appMain');
+        if (state.activeTab === 'khata') main.innerHTML = renderKhataScreen();
+        else if (state.activeTab === 'cashbook') main.innerHTML = renderCashbookScreen();
+        else if (state.activeTab === 'wallet') main.innerHTML = renderWalletScreen();
+        else if (state.activeTab === 'refer') main.innerHTML = renderReferScreen();
+        else if (state.activeTab === 'settings') main.innerHTML = renderSettingsScreen();
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // MODAL ENGINE
+      // -----------------------------------------------------------------------
+      function showModal(innerHtml) {
+        const root = document.getElementById('modalRoot');
+        root.innerHTML = `<div class="animate-modal bg-white w-full max-w-md rounded-3xl p-5 border-2 border-[#D4AF37] shadow-2xl max-h-[88vh] flex flex-col">${innerHtml}</div>`;
+        root.classList.remove('hidden');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      window.closeModal = function () {
+        const root = document.getElementById('modalRoot');
+        root.classList.add('hidden');
+        root.innerHTML = '';
+      };
+
+      // -----------------------------------------------------------------------
+      // NAVIGATION & SCREEN 1 ACTIONS
+      // -----------------------------------------------------------------------
+      window.switchMainTab = function (tab) {
+        state.activeTab = tab;
+        if (tab !== 'khata') state.selectedPartyId = null;
+        saveState();
+        renderApp();
+      };
+
+      window.setAccountMode = function (mode) {
+        state.accountMode = mode;
+        saveState();
+        renderApp();
+        showToast(mode === 'merchant' ? 'Merchant Account Active' : 'Customer Portal View Active');
+      };
+
+      window.setPartyTab = function (tab) {
+        state.partyTab = tab;
+        saveState();
+        renderApp();
+      };
+
+      window.updatePartySearch = function (val) {
+        state.partySearch = val;
+        renderApp();
+      };
+
+      window.updatePartyTxSearch = function (val) {
+        state.partyTxSearch = val;
+        renderApp();
+      };
+
+      window.openPartyDetail = function (partyId) {
+        state.selectedPartyId = partyId;
+        state.partyTxSearch = '';
+        renderApp();
+      };
+
+      window.closePartyDetail = function () {
+        state.selectedPartyId = null;
+        renderApp();
+      };
+
+      window.openPartyModal = function (mode, type, partyId = null) {
+        const existing = partyId ? state.parties.find((p) => p.id === partyId) : null;
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <h3 class="text-[18px] font-extrabold text-[#0D2444]">${mode === 'add' ? 'Add' : 'Edit'} ${type === 'customer' ? 'Customer' : 'Supplier'}</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form onsubmit="submitPartyForm(event, '${mode}', '${type}', '${partyId || ''}')" class="space-y-3 pt-3">
+            <input id="pfName" type="text" required value="${esc(existing?.name || '')}" placeholder="Full Name / Business Name *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px]" />
+            <input id="pfPhone" type="tel" required value="${esc(existing?.phone || '')}" placeholder="Mobile Number *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px]" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="pfGstin" type="text" value="${esc(existing?.gstin || '')}" placeholder="GSTIN (Optional)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-[15px]" />
+              <input id="pfAddr" type="text" value="${esc(existing?.address || '')}" placeholder="City / Market" class="px-3 py-2.5 rounded-xl border border-slate-300 text-[15px]" />
+            </div>
+            ${mode === 'add' ? `
+              <div class="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <input id="pfOpenAmt" type="number" min="0" placeholder="Opening ₹" class="px-3 py-2 rounded-xl border border-slate-300 text-[16px] bg-white" />
+                <select id="pfOpenType" class="px-2.5 py-2 rounded-xl border border-slate-300 text-[14px] font-bold bg-white">
+                  <option value="gave" ${type === 'customer' ? 'selected' : ''}>You Will Collect</option>
+                  <option value="got" ${type === 'supplier' ? 'selected' : ''}>You Will Pay</option>
+                </select>
+              </div>
+            ` : ''}
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0D2444] text-[#F3D06B] border border-[#D4AF37] font-extrabold text-[17px]">
+              Save ${type === 'customer' ? 'Customer' : 'Supplier'}
+            </button>
+          </form>
+        `);
+      };
+
+      window.submitPartyForm = function (e, mode, type, partyId) {
+        e.preventDefault();
+        const name = document.getElementById('pfName').value.trim();
+        const phone = document.getElementById('pfPhone').value.trim();
+        const gstin = document.getElementById('pfGstin').value.trim().toUpperCase();
+        const address = document.getElementById('pfAddr').value.trim();
+        if (!name || !phone) return;
+
+        if (mode === 'add') {
+          const newId = 'party-' + Date.now();
+          state.parties.unshift({ id: newId, type, name, phone, gstin, address });
+          const openAmt = Number(document.getElementById('pfOpenAmt')?.value || 0);
+          const openType = document.getElementById('pfOpenType')?.value || 'gave';
+          if (openAmt > 0) {
+            state.ledger.unshift({
+              id: 'le-' + Date.now(),
+              partyId: newId,
+              type: openType,
+              amount: openAmt,
+              date: TODAY_ISO,
+              desc: 'Opening Balance',
+              notes: ''
+            });
+          }
+          showToast(`${name} added to ${type}s!`);
+        } else {
+          state.parties = state.parties.map((p) => p.id === partyId ? { ...p, name, phone, gstin, address } : p);
+          showToast('Party details updated!');
+        }
+        saveState();
+        closeModal();
+        renderApp();
+      };
+
+      window.confirmDeleteParty = function (partyId) {
+        const p = state.parties.find((x) => x.id === partyId);
+        if (!p) return;
+        showModal(`
+          <h3 class="text-[19px] font-extrabold text-slate-900">Delete ${esc(p.name)}?</h3>
+          <p class="text-[15px] text-slate-600 mt-2">This will permanently remove this party and their ledger entries.</p>
+          <div class="grid grid-cols-2 gap-2.5 mt-4">
+            <button onclick="closeModal()" class="py-3 rounded-xl border border-slate-300 font-bold text-[16px]">Cancel</button>
+            <button onclick="executeDeleteParty('${partyId}')" class="py-3 rounded-xl bg-[#DC2626] text-white font-extrabold text-[16px]">Delete</button>
+          </div>
+        `);
+      };
+
+      window.executeDeleteParty = function (partyId) {
+        state.parties = state.parties.filter((p) => p.id !== partyId);
+        state.ledger = state.ledger.filter((l) => l.partyId !== partyId);
+        state.selectedPartyId = null;
+        saveState();
+        closeModal();
+        renderApp();
+        showToast('Party deleted');
+      };
+
+      window.openLedgerTxModal = function (partyId, defaultType) {
+        const p = state.parties.find((x) => x.id === partyId);
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <h3 class="text-[18px] font-extrabold text-[#0D2444]">${esc(p?.name || 'Party')}</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form onsubmit="submitLedgerTx(event, '${partyId}')" class="space-y-3 pt-3">
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="txType" value="gave" ${defaultType === 'gave' ? 'checked' : ''} class="peer hidden" />
+                <div class="py-2.5 rounded-xl text-center font-extrabold text-[15px] bg-slate-100 text-slate-600 peer-checked:bg-[#DC2626] peer-checked:text-white">YOU GAVE ₹</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="txType" value="got" ${defaultType === 'got' ? 'checked' : ''} class="peer hidden" />
+                <div class="py-2.5 rounded-xl text-center font-extrabold text-[15px] bg-slate-100 text-slate-600 peer-checked:bg-[#15803D] peer-checked:text-white">YOU GOT ₹</div>
+              </label>
+            </div>
+            <input id="ltAmt" type="number" required min="1" placeholder="Enter Amount ₹" class="w-full px-3.5 py-3 rounded-xl border-2 border-slate-300 text-[28px] font-extrabold text-[#0D2444]" />
+            <input id="ltDesc" type="text" placeholder="Item / Payment Description" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px]" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="ltDate" type="date" value="${TODAY_ISO}" class="px-3 py-2.5 rounded-xl border border-slate-300 text-[15px]" />
+              <input id="ltNotes" type="text" placeholder="Ref / Invoice No." class="px-3 py-2.5 rounded-xl border border-slate-300 text-[15px]" />
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0D2444] text-[#F3D06B] border border-[#D4AF37] font-extrabold text-[17px]">Save Entry</button>
+          </form>
+        `);
+      };
+
+      window.submitLedgerTx = function (e, partyId) {
+        e.preventDefault();
+        const type = document.querySelector('input[name="txType"]:checked').value;
+        const amount = Number(document.getElementById('ltAmt').value);
+        if (!amount || amount <= 0) return;
+        const desc = document.getElementById('ltDesc').value.trim() || (type === 'gave' ? 'Credit Given' : 'Payment Received');
+        const date = document.getElementById('ltDate').value || TODAY_ISO;
+        const notes = document.getElementById('ltNotes').value.trim();
+
+        state.ledger.unshift({ id: 'le-' + Date.now(), partyId, type, amount, date, desc, notes });
+        saveState();
+        closeModal();
+        renderApp();
+        showToast(`₹${fmtINR(amount)} recorded in ledger!`);
+      };
+
+      // Floating Customer Give Modal (Select Existing or Create New Customer)
+      window.openFloatingCustomerGiveModal = function () {
+        const customers = state.parties.filter((p) => p.type === 'customer');
+        const defaultCustId = customers[0]?.id || '';
+
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full gold-gradient-btn text-[#0D2444] font-black text-[17px] flex items-center justify-center">+</span>
+              <h3 class="text-[18px] font-extrabold text-[#0D2444]">Customer Give Entry</h3>
+            </div>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form onsubmit="submitFloatingCustomerGive(event)" class="space-y-3 pt-3 overflow-y-auto">
+            <div>
+              <label class="block text-[12px] font-extrabold uppercase text-slate-600 mb-1">Select Customer</label>
+              <select id="fcgSelect" onchange="toggleNewCustomerFields(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-[15px] font-bold bg-white">
+                ${customers.map((c) => `<option value="${esc(c.id)}" ${c.id === defaultCustId ? 'selected' : ''}>${esc(c.name)} (${esc(c.phone)})</option>`).join('')}
+                <option value="__NEW__">+ Add New Customer</option>
+              </select>
+            </div>
+
+            <div id="fcgNewCustBox" class="${customers.length === 0 ? '' : 'hidden'} p-3 rounded-2xl bg-[#F4F6FA] border border-[#D4AF37] space-y-2">
+              <p class="text-[12px] font-extrabold uppercase text-[#0D2444]">New Customer Details</p>
+              <input id="fcgNewName" type="text" placeholder="Customer Name *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-[15px] bg-white" />
+              <input id="fcgNewPhone" type="tel" placeholder="Mobile Number *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-[15px] bg-white" />
+            </div>
+
+            <div>
+              <label class="block text-[12px] font-extrabold uppercase text-slate-600 mb-1">Amount Given (₹)</label>
+              <input id="fcgAmt" type="number" required min="1" placeholder="Enter Amount ₹" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#102F5E] text-[26px] font-extrabold text-[#DC2626]" />
+            </div>
+
+            <input id="fcgDesc" type="text" placeholder="Description (e.g. Goods Sold on Credit)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[15px]" />
+
+            <div class="grid grid-cols-2 gap-2">
+              <input id="fcgDate" type="date" value="${TODAY_ISO}" class="px-3 py-2.5 rounded-xl border border-slate-300 text-[14px]" />
+              <input id="fcgNotes" type="text" placeholder="Bill / Notes" class="px-3 py-2.5 rounded-xl border border-slate-300 text-[14px]" />
+            </div>
+
+            <button type="submit" class="btn-3d-navy border border-[#D4AF37] w-full py-3.5 rounded-xl text-[#F3D06B] font-extrabold text-[17px]">
+              Save Customer Give ₹
+            </button>
+          </form>
+        `);
+      };
+
+      window.toggleNewCustomerFields = function (val) {
+        const box = document.getElementById('fcgNewCustBox');
+        if (!box) return;
+        if (val === '__NEW__') box.classList.remove('hidden');
+        else box.classList.add('hidden');
+      };
+
+      window.submitFloatingCustomerGive = function (e) {
+        e.preventDefault();
+        let partyId = document.getElementById('fcgSelect').value;
+        const amount = Number(document.getElementById('fcgAmt').value);
+        if (!amount || amount <= 0) return;
+
+        if (partyId === '__NEW__' || !partyId) {
+          const newName = (document.getElementById('fcgNewName')?.value || '').trim();
+          const newPhone = (document.getElementById('fcgNewPhone')?.value || '').trim();
+          if (!newName || !newPhone) {
+            showToast('Please enter new customer name and mobile number', true);
+            return;
+          }
+          partyId = 'party-' + Date.now();
+          state.parties.unshift({
+            id: partyId,
+            type: 'customer',
+            name: newName,
+            phone: newPhone,
+            gstin: '',
+            address: ''
+          });
+          state.partyTab = 'customer';
+        }
+
+        const desc = (document.getElementById('fcgDesc').value || '').trim() || 'Customer Credit Given';
+        const date = document.getElementById('fcgDate').value || TODAY_ISO;
+        const notes = (document.getElementById('fcgNotes').value || '').trim();
+
+        state.ledger.unshift({
+          id: 'le-' + Date.now(),
+          partyId,
+          type: 'gave',
+          amount,
+          date,
+          desc,
+          notes
+        });
+
+        saveState();
+        closeModal();
+        renderApp();
+        showToast(`Customer Give of ₹${fmtINR(amount)} recorded!`);
+      };
+
+      window.openPartyStatementModal = function (partyId) {
+        const party = state.parties.find((p) => p.id === partyId);
+        const summary = getKhataSummary();
+        const bal = summary.balances[partyId] || 0;
+        const rows = state.ledger.filter((l) => l.partyId === partyId);
+
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <span class="text-[16px] font-extrabold text-[#0D2444]">PDF LEDGER STATEMENT</span>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="flex-1 overflow-y-auto py-3 space-y-3">
+            <div class="navy-gold-card p-3.5 rounded-2xl text-white">
+              <div class="relative z-10">
+                <p class="font-extrabold text-[17px] text-[#F3D06B]">${esc(state.profile.businessName)}</p>
+                <p class="text-[13px] text-slate-300">GSTIN: ${esc(state.profile.gstin)}</p>
+                <p class="text-[15px] font-bold mt-2">Party: ${esc(party.name)}</p>
+                <p class="rupee-hero text-[28px] mt-0.5">Net Balance: ₹${fmtINR(Math.abs(bal))}</p>
+              </div>
+            </div>
+            <div class="divide-y divide-slate-100 border border-slate-200 rounded-xl">
+              ${rows.map((r) => `
+                <div class="p-2.5 flex justify-between text-[15px]">
+                  <div>
+                    <p class="font-bold">${esc(r.desc)}</p>
+                    <p class="text-[12px] text-slate-500">${esc(r.date)}</p>
+                  </div>
+                  <span class="font-extrabold ${r.type === 'gave' ? 'text-[#DC2626]' : 'text-[#15803D]'}">
+                    ${r.type === 'gave' ? '-' : '+'}₹${fmtINR(r.amount)}
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <button onclick="window.print()" class="mt-2 w-full py-3 rounded-xl bg-[#0D2444] text-[#F3D06B] border border-[#D4AF37] font-extrabold text-[16px]">
+            Print / Save as PDF
+          </button>
+        `);
+      };
+
+      window.sharePartyWhatsApp = function (partyId) {
+        const party = state.parties.find((p) => p.id === partyId);
+        const bal = getKhataSummary().balances[partyId] || 0;
+        const txt = encodeURIComponent(
+          `KhataBook Pro Statement\nBusiness: ${state.profile.businessName}\nParty: ${party.name}\nBalance: ₹${fmtINR(Math.abs(bal))} (${bal >= 0 ? 'To Collect' : 'To Pay'})`
+        );
+        window.open(`https://wa.me/?text=${txt}`, '_blank');
+        showToast('Opening WhatsApp statement share...');
+      };
+
+      // -----------------------------------------------------------------------
+      // SCREEN 2 ACTIONS: CASHBOOK
+      // -----------------------------------------------------------------------
+      window.setCashbookFilter = function (f) {
+        state.cashbookFilter = f;
+        renderApp();
+      };
+
+      window.updateCashbookSearch = function (v) {
+        state.cashbookSearch = v;
+        renderApp();
+      };
+
+      window.deleteCashbookItem = function (id) {
+        state.cashbook = state.cashbook.filter((c) => c.id !== id);
+        saveState();
+        renderApp();
+        showToast('Cashbook entry removed');
+      };
+
+      window.openCashbookModal = function (type) {
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <h3 class="text-[19px] font-extrabold ${type === 'in' ? 'text-[#15803D]' : 'text-[#DC2626]'}">
+              ${type === 'in' ? '+ CASH IN ENTRY' : '− CASH OUT ENTRY'}
+            </h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form onsubmit="submitCashbookEntry(event, '${type}')" class="space-y-3 pt-3">
+            <input id="cbAmt" type="number" required min="1" placeholder="Amount ₹" class="w-full px-3.5 py-3 rounded-xl border-2 border-slate-300 text-[28px] font-extrabold text-[#0D2444]" />
+            <input id="cbTitle" type="text" required placeholder="Description (e.g. Counter Sales / Vendor Payment)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px]" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="cbMode" class="px-3 py-2.5 rounded-xl border border-slate-300 text-[15px] font-bold">
+                <option value="Cash">Cash</option>
+                <option value="UPI / Online">UPI / Online</option>
+              </select>
+              <select id="cbCat" class="px-3 py-2.5 rounded-xl border border-slate-300 text-[15px] font-bold">
+                <option value="Sales">Sales</option>
+                <option value="Collection">Collection</option>
+                <option value="Expenses">Expenses</option>
+                <option value="Staff">Staff</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-xl text-white font-extrabold text-[17px] ${type === 'in' ? 'bg-[#15803D]' : 'bg-[#DC2626]'}">
+              Save ${type === 'in' ? 'Cash In' : 'Cash Out'}
+            </button>
+          </form>
+        `);
+      };
+
+      window.submitCashbookEntry = function (e, type) {
+        e.preventDefault();
+        const amount = Number(document.getElementById('cbAmt').value);
+        const title = document.getElementById('cbTitle').value.trim();
+        const mode = document.getElementById('cbMode').value;
+        const category = document.getElementById('cbCat').value;
+        if (!amount || !title) return;
+
+        const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        state.cashbook.unshift({ id: 'cb-' + Date.now(), type, title, amount, mode, category, date: TODAY_ISO, time: nowTime });
+        saveState();
+        closeModal();
+        renderApp();
+        showToast(`${type === 'in' ? 'Cash In' : 'Cash Out'} of ₹${fmtINR(amount)} recorded!`);
+      };
+
+      window.exportCashbookPDF = function () {
+        window.print();
+        showToast('PDF print view opened');
+      };
+
+      window.exportCashbookCSV = function () {
+        const csv = [
+          ['Title', 'Type', 'Mode', 'Category', 'Amount', 'Date', 'Time'].join(','),
+          ...state.cashbook.map((c) => [`"${c.title}"`, c.type.toUpperCase(), c.mode, c.category, c.amount, c.date, c.time].join(','))
+        ].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `khata-bohi-cashbook-${TODAY_ISO}.csv`;
+        a.click();
+        showToast('Excel / CSV Cashbook exported!');
+      };
+
+      // -----------------------------------------------------------------------
+      // SCREEN 3 & 4 ACTIONS: WALLET, RECHARGE & BANK BALANCE
+      // -----------------------------------------------------------------------
+      window.setWalletSubView = function (view) {
+        state.walletSubView = view;
+        saveState();
+        renderApp();
+      };
+
+      window.toggleWalletSubView = function () {
+        state.walletSubView = state.walletSubView === 'recharge' ? 'banks' : 'recharge';
+        saveState();
+        renderApp();
+      };
+
+      window.dismissPromoBanner = function () {
+        state.showPromoBanner = false;
+        saveState();
+        renderApp();
+      };
+
+      window.redeemRewardPoints = function () {
+        if (state.fastRewardsPts < 100) {
+          showToast('Minimum 100 pts required to redeem', true);
+          return;
+        }
+        const rupees = Math.floor(state.fastRewardsPts / 10);
+        state.fastRewardsPts = 0;
+        state.walletBalance += rupees;
+        saveState();
+        renderApp();
+        showToast(`Redeemed points for ₹${rupees} Wallet Balance!`);
+      };
+
+      window.openAddMoneyModal = function () {
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <h3 class="text-[18px] font-extrabold text-[#0D2444]">+ Add Money to Wallet</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form onsubmit="submitAddMoney(event)" class="space-y-3 pt-3">
+            <input id="amAmt" type="number" min="10" required value="2000" class="w-full px-3.5 py-3 rounded-xl border-2 border-slate-300 text-[28px] font-extrabold text-[#0D2444]" />
+            <select id="amMethod" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-[16px] font-bold">
+              <option>UPI Payment Gateway (Instant)</option>
+              <option>NetBanking (SBI / HDFC / ICICI)</option>
+              <option>Debit / RuPay Card</option>
+            </select>
+            <input id="amPin" type="password" maxlength="4" inputmode="numeric" placeholder="Enter 4-Digit M-PIN (1234)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-center tracking-[0.4em] text-[18px] font-extrabold" />
+            <button type="submit" class="gold-gradient-btn w-full py-3.5 rounded-xl font-extrabold text-[17px]">Verify & Add Money</button>
+          </form>
+        `);
+      };
+
+      window.submitAddMoney = function (e) {
+        e.preventDefault();
+        const amt = Number(document.getElementById('amAmt').value);
+        const pin = document.getElementById('amPin').value;
+        if (pin !== state.mpin) {
+          showToast('Incorrect M-PIN (Default: 1234)', true);
+          return;
+        }
+        if (!amt || amt < 10) return;
+        state.walletBalance += amt;
+        saveState();
+        closeModal();
+        renderApp();
+        showToast(`₹${fmtINR(amt)} added to Wallet!`);
+      };
+
+      window.openBillCheckoutModal = function (service, provider = '', number = '', amount = '349', upcomingId = '') {
+        const defProv = provider || (service === 'Mobile' ? 'Airtel Prepaid' : service === 'Electricity' ? 'Tata Power' : service === 'DTH' ? 'Tata Play' : `${service} BBPS Operator`);
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <h3 class="text-[18px] font-extrabold text-[#0D2444]">${esc(service)} Bill Payment</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form onsubmit="submitBillCheckout(event, '${esc(service)}', '${esc(upcomingId)}')" class="space-y-3 pt-3">
+            <input id="bcProv" type="text" required value="${esc(defProv)}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px] font-bold" />
+            <input id="bcNum" type="text" required value="${esc(number)}" placeholder="Mobile / Consumer / Account ID *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px]" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="bcAmt" type="number" required min="10" value="${esc(amount)}" oninput="updateBillCashbackPreview()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-[22px] font-extrabold text-[#0D2444]" />
+              <input id="bcPromo" type="text" value="FIRSTBILL" oninput="updateBillCashbackPreview()" class="px-3 py-2.5 rounded-xl border border-slate-300 text-[15px] font-bold uppercase" />
+            </div>
+            <div class="bg-[#0D2444] text-white p-3 rounded-xl border border-[#D4AF37] flex items-center justify-between text-[14px]">
+              <span>Pre-Confirmed Cashback:</span>
+              <span id="bcCbPreview" class="text-[19px] font-extrabold text-[#F3D06B]">+₹${Math.min(50, Math.round(Number(amount) * 0.05))}</span>
+            </div>
+            <input id="bcPin" type="password" maxlength="4" inputmode="numeric" placeholder="Enter 4-Digit M-PIN (1234)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-center tracking-[0.4em] text-[18px] font-extrabold" />
+            <button type="submit" class="gold-gradient-btn w-full py-3.5 rounded-xl font-extrabold text-[17px]">Confirm & Pay Now</button>
+          </form>
+        `);
+      };
+
+      window.updateBillCashbackPreview = function () {
+        const amt = Number(document.getElementById('bcAmt')?.value || 0);
+        const promo = (document.getElementById('bcPromo')?.value || '').trim().toUpperCase();
+        const cb = promo === 'FIRSTBILL' && amt >= 100 ? Math.min(50, Math.round(amt * 0.05)) : Math.min(25, Math.round(amt * 0.02));
+        const el = document.getElementById('bcCbPreview');
+        if (el) el.textContent = `+₹${cb}`;
+      };
+
+      window.submitBillCheckout = function (e, service, upcomingId) {
+        e.preventDefault();
+        const provider = document.getElementById('bcProv').value.trim();
+        const number = document.getElementById('bcNum').value.trim();
+        const amount = Number(document.getElementById('bcAmt').value);
+        const promo = document.getElementById('bcPromo').value.trim().toUpperCase();
+        const pin = document.getElementById('bcPin').value;
+
+        if (pin !== state.mpin) {
+          showToast('Incorrect 4-Digit M-PIN (Default: 1234)', true);
+          return;
+        }
+        if (amount <= 0 || amount > state.walletBalance) {
+          showToast('Insufficient Wallet Balance', true);
+          return;
+        }
+
+        const cashback = promo === 'FIRSTBILL' && amount >= 100 ? Math.min(50, Math.round(amount * 0.05)) : Math.min(25, Math.round(amount * 0.02));
+        state.walletBalance -= amount;
+        state.monthlyCashback += cashback;
+        state.fastRewardsPts += Math.round(amount * 0.1);
+        state.todaysSpentBaseline += amount;
+
+        if (upcomingId) {
+          state.upcomingBills = state.upcomingBills.map((u) => u.id === upcomingId ? { ...u, status: 'Paid' } : u);
+        }
+
+        state.receipts.unshift({
+          id: 'rc-' + Date.now(),
+          service,
+          provider,
+          number,
+          amount,
+          cashback,
+          campaign: promo || 'BBPS Assured',
+          ref: 'BBPS' + Math.floor(10000000000 + Math.random() * 89999999999),
+          receiptNo: 'KBP-RCP-' + Math.floor(10000 + Math.random() * 89999),
+          time: 'Today, Just now'
+        });
+
+        saveState();
+        closeModal();
+        renderApp();
+        openLatestReceiptModal();
+        showToast(`Bill Paid! +₹${cashback} Cashback credited!`);
+      };
+
+      window.openLatestReceiptModal = function () {
+        const r = state.receipts[0];
+        if (!r) return;
+        showModal(`
+          <div class="text-center border-b border-dashed border-slate-300 pb-3">
+            <p class="text-[13px] font-extrabold text-[#15803D] uppercase">✓ BBPS VERIFIED RECEIPT</p>
+            <p class="rupee-hero text-[36px] text-[#0D2444] mt-1">₹${fmtINR(r.amount)}</p>
+            <p class="text-[13px] text-slate-500">${esc(r.time)}</p>
+          </div>
+          <div class="space-y-2 py-3 text-[15px]">
+            <div class="flex justify-between"><span class="text-slate-500">Operator</span><span class="font-bold">${esc(r.provider)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Consumer ID</span><span class="font-bold">${esc(r.number)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Receipt No</span><span class="font-mono font-bold">${esc(r.receiptNo)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">BBPS Ref</span><span class="font-mono font-bold">${esc(r.ref)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Cashback</span><span class="font-extrabold text-[#15803D]">+₹${fmtINR(r.cashback)}</span></div>
+          </div>
+          <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-[#0D2444] text-[#F3D06B] border border-[#D4AF37] font-extrabold text-[16px]">Done</button>
+        `);
+      };
+
+      window.openCashbackWithdrawModal = function () {
+        openBankPayoutModal('Withdraw Verified Cashback', state.monthlyCashback, 'cashback');
+      };
+
+      window.openReferWithdrawModal = function () {
+        openBankPayoutModal('Withdraw Referral Earnings', state.referralEarnings, 'refer');
+      };
+
+      function openBankPayoutModal(title, maxAmt, source) {
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <h3 class="text-[18px] font-extrabold text-[#0D2444]">${esc(title)}</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form onsubmit="submitBankPayout(event, '${source}', ${maxAmt})" class="space-y-3 pt-3">
+            <p class="text-[15px] font-bold text-[#15803D]">Available: ₹${fmtINR(maxAmt)} (₹0 Hidden Fee)</p>
+            <select id="poBank" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-[16px] font-bold">
+              ${state.banks.map((b) => `<option value="${b.id}">${esc(b.bankName)} •••• ${esc(b.last4)}</option>`).join('')}
+            </select>
+            <input id="poAmt" type="number" min="1" max="${maxAmt}" value="${maxAmt}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[24px] font-extrabold text-[#0D2444]" />
+            <input id="poPin" type="password" maxlength="4" inputmode="numeric" placeholder="Enter 4-Digit M-PIN (1234)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-center tracking-[0.4em] text-[18px] font-extrabold" />
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0D2444] text-[#F3D06B] border border-[#D4AF37] font-extrabold text-[17px]">Confirm Bank Payout</button>
+          </form>
+        `);
+      }
+
+      window.submitBankPayout = function (e, source, maxAmt) {
+        e.preventDefault();
+        const bankId = document.getElementById('poBank').value;
+        const amt = Number(document.getElementById('poAmt').value);
+        const pin = document.getElementById('poPin').value;
+        if (pin !== state.mpin) {
+          showToast('Incorrect M-PIN (Default: 1234)', true);
+          return;
+        }
+        if (amt <= 0 || amt > maxAmt) {
+          showToast('Invalid withdrawal amount', true);
+          return;
+        }
+        if (source === 'refer') state.referralEarnings -= amt;
+        else state.monthlyCashback -= amt;
+
+        const bank = state.banks.find((b) => b.id === bankId);
+        if (bank) {
+          bank.balance += amt;
+          bank.hidden = false;
+          bank.checkedText = 'Updated Just now';
+        }
+        saveState();
+        closeModal();
+        renderApp();
+        showToast(`₹${fmtINR(amt)} transferred to ${bank?.bankName || 'Bank'}!`);
+      };
+
+      // Bank Balance PIN & Bank Modals
+      window.openBankPinModal = function (targetId) {
+        showModal(`
+          <div class="text-center space-y-3">
+            <h3 class="text-[18px] font-extrabold text-[#0D2444]">Enter 4-Digit UPI / M-PIN</h3>
+            <p class="text-[14px] text-slate-500">Default PIN: <strong>1234</strong></p>
+            <input id="bpInput" type="password" maxlength="4" inputmode="numeric" placeholder="••••" class="w-40 mx-auto block px-3 py-2.5 rounded-xl border-2 border-[#D4AF37] text-center tracking-[0.5em] text-[26px] font-extrabold" />
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="closeModal()" class="py-2.5 rounded-xl border border-slate-300 font-bold text-[15px]">Cancel</button>
+              <button onclick="verifyBankBalancePin('${targetId}')" class="py-2.5 rounded-xl bg-[#0D2444] text-[#F3D06B] font-extrabold text-[15px]">Check Balance</button>
+            </div>
+          </div>
+        `);
+      };
+
+      window.verifyBankBalancePin = function (targetId) {
+        const pin = document.getElementById('bpInput').value;
+        if (pin !== state.mpin) {
+          showToast('Incorrect UPI / M-PIN (Default: 1234)', true);
+          return;
+        }
+        state.banks = state.banks.map((b) =>
+          targetId === 'all' || b.id === targetId ? { ...b, hidden: false, checkedText: 'Checked Just now' } : b
+        );
+        saveState();
+        closeModal();
+        renderApp();
+        showToast('Live bank balance updated!');
+      };
+
+      window.openAddBankModal = function () {
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <h3 class="text-[18px] font-extrabold text-[#0D2444]">+ Add New Bank Account</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form onsubmit="submitNewBank(event)" class="space-y-3 pt-3">
+            <input id="nbName" type="text" required placeholder="Bank Name (e.g. Punjab National Bank)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px]" />
+            <input id="nbAcc" type="text" required placeholder="Account Number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px]" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="nbIfsc" type="text" placeholder="IFSC Code" class="px-3 py-2.5 rounded-xl border border-slate-300 text-[15px]" />
+              <input id="nbUpi" type="text" placeholder="UPI ID" class="px-3 py-2.5 rounded-xl border border-slate-300 text-[15px]" />
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0D2444] text-[#F3D06B] border border-[#D4AF37] font-extrabold text-[17px]">Link & Verify Bank</button>
+          </form>
+        `);
+      };
+
+      window.submitNewBank = function (e) {
+        e.preventDefault();
+        const bankName = document.getElementById('nbName').value.trim();
+        const acc = document.getElementById('nbAcc').value.trim();
+        if (!bankName || acc.length < 4) return;
+        state.banks.push({
+          id: 'b-' + Date.now(),
+          bankName,
+          code: bankName.slice(0, 4).toUpperCase(),
+          color: '#0D2444',
+          last4: acc.slice(-4),
+          accountNo: acc,
+          ifsc: document.getElementById('nbIfsc').value.trim().toUpperCase() || 'BANK0001234',
+          upi: document.getElementById('nbUpi').value.trim() || 'merchant@upi',
+          balance: 48500.00,
+          hidden: false,
+          checkedText: 'Checked Just now',
+          mini: [{ desc: 'Initial Verified Balance', amount: 48500, type: 'CR', date: 'Today' }]
+        });
+        saveState();
+        closeModal();
+        renderApp();
+        showToast(`${bankName} linked & verified!`);
+      };
+
+      window.openMiniStatementModal = function (bankId) {
+        const b = state.banks.find((x) => x.id === bankId) || state.banks[0];
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <div>
+              <h3 class="text-[18px] font-extrabold text-[#0D2444]">${esc(b.bankName)}</h3>
+              <p class="text-[13px] text-slate-500">A/C •••• ${esc(b.last4)} • IFSC: ${esc(b.ifsc)}</p>
+            </div>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="divide-y divide-slate-100 py-2">
+            ${b.mini.map((m) => `
+              <div class="py-2.5 flex justify-between items-center text-[15px]">
+                <div>
+                  <p class="font-bold text-slate-900">${esc(m.desc)}</p>
+                  <p class="text-[12px] text-slate-400">${esc(m.date)}</p>
+                </div>
+                <span class="font-extrabold tabular-nums ${m.type === 'CR' ? 'text-[#15803D]' : 'text-[#DC2626]'}">
+                  ${m.type === 'CR' ? '+' : '-'}₹${fmtINR(m.amount)}
+                </span>
+              </div>
+            `).join('')}
+          </div>
+        `);
+      };
+
+      window.openBankTransferModal = function (mode) {
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <h3 class="text-[18px] font-extrabold text-[#0D2444]">${mode === 'self' ? 'Self Account Transfer' : 'IMPS / UPI Money Transfer'}</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form onsubmit="submitBankTransfer(event, '${mode}')" class="space-y-3 pt-3">
+            <select id="btFrom" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-[15px] font-bold">
+              ${state.banks.map((b) => `<option value="${b.id}">From: ${esc(b.bankName)} •••• ${esc(b.last4)}</option>`).join('')}
+            </select>
+            ${mode === 'self' ? `
+              <select id="btToSelf" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-[15px] font-bold">
+                <option value="wallet">To: KhataBook Pro Wallet</option>
+                ${state.banks.map((b) => `<option value="${b.id}">To: ${esc(b.bankName)} •••• ${esc(b.last4)}</option>`).join('')}
+              </select>
+            ` : `
+              <input id="btBenef" type="text" required placeholder="Beneficiary Name / UPI ID *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px]" />
+            `}
+            <input id="btAmt" type="number" min="1" required value="5000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[24px] font-extrabold text-[#0D2444]" />
+            <input id="btPin" type="password" maxlength="4" inputmode="numeric" placeholder="Enter 4-Digit M-PIN (1234)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-center tracking-[0.4em] text-[18px] font-extrabold" />
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0D2444] text-[#F3D06B] border border-[#D4AF37] font-extrabold text-[17px]">Confirm Transfer</button>
+          </form>
+        `);
+      };
+
+      window.submitBankTransfer = function (e, mode) {
+        e.preventDefault();
+        const fromId = document.getElementById('btFrom').value;
+        const amt = Number(document.getElementById('btAmt').value);
+        const pin = document.getElementById('btPin').value;
+        if (pin !== state.mpin) {
+          showToast('Incorrect M-PIN (Default: 1234)', true);
+          return;
+        }
+        const fromBank = state.banks.find((b) => b.id === fromId);
+        if (!fromBank || amt <= 0 || amt > fromBank.balance) {
+          showToast('Insufficient bank balance', true);
+          return;
+        }
+        fromBank.balance -= amt;
+        if (mode === 'self') {
+          const dest = document.getElementById('btToSelf').value;
+          if (dest === 'wallet') state.walletBalance += amt;
+          else {
+            const toBank = state.banks.find((b) => b.id === dest);
+            if (toBank) {
+              toBank.balance += amt;
+              toBank.hidden = false;
+            }
+          }
+        }
+        saveState();
+        closeModal();
+        renderApp();
+        showToast(`₹${fmtINR(amt)} transferred successfully!`);
+      };
+
+      window.openSmartToolsModal = function (title) {
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <h3 class="text-[18px] font-extrabold text-[#0D2444]">${esc(title)}</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-2 py-3 text-[15px]">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between"><span class="font-bold">SBI Toll-Free</span><span class="font-mono font-extrabold text-[#0D2444]">09223766666</span></div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between"><span class="font-bold">HDFC Toll-Free</span><span class="font-mono font-extrabold text-[#0D2444]">18002703333</span></div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between"><span class="font-bold">ICICI Toll-Free</span><span class="font-mono font-extrabold text-[#0D2444]">9594612612</span></div>
+          </div>
+          <button onclick="closeModal(); openBankPinModal('all');" class="w-full py-3 rounded-xl bg-[#0D2444] text-[#F3D06B] font-extrabold text-[16px]">Run Instant UPI Multi-Bank Refresh</button>
+        `);
+      };
+
+      // -----------------------------------------------------------------------
+      // SCREEN 5 ACTIONS: REFER & REWARDS
+      // -----------------------------------------------------------------------
+      window.copyReferralCode = function () {
+        navigator.clipboard?.writeText(state.profile.referralCode);
+        showToast(`Referral Code ${state.profile.referralCode} copied!`);
+      };
+
+      window.shareReferralWhatsApp = function () {
+        const msg = encodeURIComponent(
+          `Join KhataBook Pro using my merchant code ${state.profile.referralCode} and get ₹100 instant bonus on your first Khata transaction!`
+        );
+        window.open(`https://wa.me/?text=${msg}`, '_blank');
+        showToast('Opening WhatsApp invite share...');
+      };
+
+      window.openInviteBusinessModal = function () {
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <h3 class="text-[18px] font-extrabold text-[#0D2444]">Invite a Merchant & Earn ₹500</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form onsubmit="submitInviteBusiness(event)" class="space-y-3 pt-3">
+            <input id="ibName" type="text" required placeholder="Merchant Business Name *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px]" />
+            <input id="ibPhone" type="tel" placeholder="Merchant Mobile Number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px]" />
+            <button type="submit" class="gold-gradient-btn w-full py-3.5 rounded-xl font-extrabold text-[17px]">Send Invite & Credit ₹500</button>
+          </form>
+        `);
+      };
+
+      window.submitInviteBusiness = function (e) {
+        e.preventDefault();
+        const name = document.getElementById('ibName').value.trim();
+        if (!name) return;
+        state.successfulRefers += 1;
+        state.silverProgress = Math.min(25, state.silverProgress + 1);
+        state.referralEarnings += 500;
+        state.bonusPoints += 100;
+        state.referrals.unshift({ id: 'r-' + Date.now(), name, status: 'Earned', amount: 500, date: 'Today' });
+        saveState();
+        closeModal();
+        renderApp();
+        showToast(`Invite accepted by ${name}! +₹500 credited!`);
+      };
+
+      window.scratchRewardCard = function (id) {
+        const card = state.scratchCards.find((c) => c.id === id);
+        if (!card) return;
+        if (card.scratched) {
+          showToast(`Already unlocked ₹${card.amount} reward!`);
+          return;
+        }
+        card.scratched = true;
+        card.sub = 'Credited';
+        state.referralEarnings += card.amount;
+        saveState();
+        renderApp();
+        showToast(`Scratch Card Unlocked! +₹${fmtINR(card.amount)} added!`);
+      };
+
+      // -----------------------------------------------------------------------
+      // SCREEN 6 ACTIONS: SETTINGS & PROFILE
+      // -----------------------------------------------------------------------
+      window.toggleAppLock = function () {
+        state.appLockEnabled = !state.appLockEnabled;
+        saveState();
+        renderApp();
+        showToast(state.appLockEnabled ? 'App Lock & Biometrics Enabled' : 'App Lock Disabled');
+      };
+
+      window.openNotificationsModal = function () {
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <h3 class="text-[18px] font-extrabold text-[#0D2444]">Notifications</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-2 py-3">
+            ${state.notifications.map((n) => `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex justify-between font-bold text-[#0D2444] text-[15px]"><span>${esc(n.title)}</span><span class="text-[12px] text-slate-400">${esc(n.time)}</span></div>
+                <p class="text-[14px] text-slate-600 mt-1">${esc(n.body)}</p>
+              </div>
+            `).join('')}
+          </div>
+        `);
+      };
+
+      window.openQuickGuideModal = function () {
+        showModal(`
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <h3 class="text-[18px] font-extrabold text-[#0D2444]">KhataBook Pro Guide</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="py-3 space-y-2 text-[15px] text-slate-600">
+            <p>• <strong>Default Security M-PIN:</strong> <code>1234</code></p>
+            <p>• <strong>Bottom Tabs:</strong> Switch seamlessly across Khata, Cashbook, Wallet (Recharge & Bank Balance), Refer, and Settings.</p>
+          </div>
+          <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-[#0D2444] text-[#F3D06B] font-extrabold text-[16px]">Got It</button>
+        `);
+      };
+
+      window.openSettingsModal = function (type) {
+        if (type === 'editProfile' || type === 'businessDetails') {
+          showModal(`
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <h3 class="text-[18px] font-extrabold text-[#0D2444]">Edit Business Profile</h3>
+              <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <form onsubmit="submitProfileUpdate(event)" class="space-y-3 pt-3">
+              <input id="spBiz" type="text" required value="${esc(state.profile.businessName)}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-[16px]" />
+              <input id="spPhone" type="text" required value="${esc(state.profile.phone)}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px]" />
+              <input id="spGstin" type="text" value="${esc(state.profile.gstin)}" placeholder="GSTIN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px]" />
+              <textarea id="spAddr" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-[15px]">${esc(state.profile.address)}</textarea>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0D2444] text-[#F3D06B] border border-[#D4AF37] font-extrabold text-[17px]">Save Profile</button>
+            </form>
+          `);
+        } else if (type === 'staff') {
+          showModal(`
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <h3 class="text-[18px] font-extrabold text-[#0D2444]">Staff & Permissions</h3>
+              <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-2 py-3">
+              ${state.staff.map((st) => `
+                <div class="p-3 rounded-xl border border-slate-200 flex justify-between items-center">
+                  <div><p class="font-bold text-[16px]">${esc(st.name)}</p><p class="text-[13px] text-slate-500">${esc(st.phone)} • ${esc(st.role)}</p></div>
+                </div>
+              `).join('')}
+            </div>
+            <form onsubmit="addStaffMember(event)" class="space-y-2 pt-2 border-t border-slate-200">
+              <input id="stName" type="text" required placeholder="New Staff Name" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-[15px]" />
+              <input id="stPhone" type="tel" placeholder="Staff Mobile" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-[15px]" />
+              <button type="submit" class="w-full py-3 rounded-xl bg-[#0D2444] text-[#F3D06B] font-extrabold text-[16px]">+ Add Staff Member</button>
+            </form>
+          `);
+        } else if (type === 'banks') {
+          showModal(`
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <h3 class="text-[18px] font-extrabold text-[#0D2444]">Linked Bank Accounts & UPI</h3>
+              <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-2 py-3">
+              ${state.banks.map((b) => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+                  <p class="font-bold text-[#0D2444] text-[16px]">${esc(b.bankName)}</p>
+                  <p class="text-[14px] text-slate-600">A/C •••• ${esc(b.last4)} • UPI: ${esc(b.upi)}</p>
+                </div>
+              `).join('')}
+            </div>
+          `);
+        } else if (type === 'mpin') {
+          showModal(`
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <h3 class="text-[18px] font-extrabold text-[#0D2444]">Update Transaction M-PIN</h3>
+              <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <form onsubmit="submitNewMpin(event)" class="space-y-3 pt-3">
+              <input id="oldPinInp" type="password" maxlength="4" inputmode="numeric" placeholder="Current 4-Digit M-PIN (1234)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px]" />
+              <input id="newPinInp" type="password" maxlength="4" inputmode="numeric" placeholder="New 4-Digit M-PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[16px]" />
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0D2444] text-[#F3D06B] font-extrabold text-[17px]">Save New M-PIN</button>
+            </form>
+          `);
+        } else if (type === 'language') {
+          const langs = ['English (Default)', 'हिन्दी (Hindi)', 'Hinglish', 'தமிழ் (Tamil)'];
+          showModal(`
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <h3 class="text-[18px] font-extrabold text-[#0D2444]">Select Language</h3>
+              <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-2 py-3">
+              ${langs.map((l) => `
+                <button onclick="selectAppLanguage('${l}')" class="w-full p-3 rounded-xl border text-left font-bold text-[16px] flex justify-between ${
+                  state.language === l ? 'bg-[#0D2444] text-[#F3D06B] border-[#D4AF37]' : 'border-slate-200'
+                }">
+                  <span>${l}</span>
+                  ${state.language === l ? '<span>✓</span>' : ''}
+                </button>
+              `).join('')}
+            </div>
+          `);
+        } else if (type === 'backup') {
+          showModal(`
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <h3 class="text-[18px] font-extrabold text-[#0D2444]">Auto-Backup & Data Sync</h3>
+              <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="py-3 space-y-3">
+              <p class="text-[15px] text-slate-600">Last synced: <strong>${esc(state.lastBackup)}</strong></p>
+              <button onclick="triggerCloudBackupNow()" class="w-full py-3.5 rounded-xl bg-[#0D2444] text-[#F3D06B] font-extrabold text-[17px]">Backup Now</button>
+              <button onclick="resetAllDemoData()" class="w-full py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-[15px]">Reset Reference Demo Data</button>
+            </div>
+          `);
+        } else if (type === 'logout') {
+          showModal(`
+            <h3 class="text-[19px] font-extrabold text-[#0D2444]">Lock & Logout Session?</h3>
+            <p class="text-[15px] text-slate-600 mt-2">Your ledger and wallet data remain safely saved. Unlock anytime with your 4-digit M-PIN (<strong>${esc(state.mpin)}</strong>).</p>
+            <div class="grid grid-cols-2 gap-2.5 mt-4">
+              <button onclick="closeModal()" class="py-3 rounded-xl border border-slate-300 font-bold text-[16px]">Cancel</button>
+              <button onclick="lockApplicationScreen()" class="py-3 rounded-xl bg-[#DC2626] text-white font-extrabold text-[16px]">Lock & Logout</button>
+            </div>
+          `);
+        } else {
+          showModal(`
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <h3 class="text-[18px] font-extrabold text-[#0D2444] capitalize">${esc(type)}</h3>
+              <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="py-3 text-[15px] text-slate-600 space-y-2">
+              <p><strong>${esc(state.profile.businessName)}</strong> (${esc(state.profile.merchantId)})</p>
+              <p>Active Plan: <strong>${esc(state.profile.planName)}</strong> valid until ${esc(state.profile.planValidUntil)}.</p>
+              <p>24x7 Priority Merchant Support Desk: <strong>1800-884-9200</strong></p>
+            </div>
+            <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-[#0D2444] text-[#F3D06B] font-extrabold text-[16px]">Close</button>
+          `);
+        }
+      };
+
+      window.submitProfileUpdate = function (e) {
+        e.preventDefault();
+        state.profile.businessName = document.getElementById('spBiz').value.trim().toUpperCase();
+        state.profile.phone = document.getElementById('spPhone').value.trim();
+        state.profile.gstin = document.getElementById('spGstin').value.trim().toUpperCase();
+        state.profile.address = document.getElementById('spAddr').value.trim();
+        saveState();
+        closeModal();
+        renderApp();
+        showToast('Merchant profile updated!');
+      };
+
+      window.addStaffMember = function (e) {
+        e.preventDefault();
+        const name = document.getElementById('stName').value.trim();
+        const phone = document.getElementById('stPhone').value.trim() || '+91 98000 00000';
+        if (!name) return;
+        state.staff.push({ id: 'st-' + Date.now(), name, phone, role: 'Collection Agent' });
+        saveState();
+        closeModal();
+        renderApp();
+        showToast(`${name} added to Staff!`);
+      };
+
+      window.submitNewMpin = function (e) {
+        e.preventDefault();
+        const oldP = document.getElementById('oldPinInp').value;
+        const newP = document.getElementById('newPinInp').value;
+        if (oldP !== state.mpin || newP.length !== 4) {
+          showToast('Enter valid current & new 4-digit PIN', true);
+          return;
+        }
+        state.mpin = newP;
+        saveState();
+        closeModal();
+        showToast('Transaction M-PIN updated!');
+      };
+
+      window.selectAppLanguage = function (lang) {
+        state.language = lang;
+        saveState();
+        closeModal();
+        renderApp();
+        showToast(`Language set to ${lang}`);
+      };
+
+      window.triggerCloudBackupNow = function () {
+        state.lastBackup = 'Today, ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        saveState();
+        closeModal();
+        renderApp();
+        showToast('Cloud Backup & Sync Completed!');
+      };
+
+      window.resetAllDemoData = function () {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      };
+
+      // -----------------------------------------------------------------------
+      // LOCK SCREEN CONTROLS
+      // -----------------------------------------------------------------------
+      window.lockApplicationScreen = function () {
+        closeModal();
+        document.getElementById('lockLogoSlot').innerHTML = getKPShieldSVG(68);
+        document.getElementById('lockBizName').textContent = state.profile.businessName;
+        document.getElementById('lockPinInput').value = '';
+        document.getElementById('lockErrMsg').classList.add('hidden');
+        document.getElementById('lockOverlay').classList.remove('hidden');
+      };
+
+      window.attemptUnlockPin = function () {
+        const val = document.getElementById('lockPinInput').value;
+        if (val === state.mpin) {
+          document.getElementById('lockOverlay').classList.add('hidden');
+          showToast('Welcome back to KhataBook Pro!');
+        } else {
+          const err = document.getElementById('lockErrMsg');
+          err.textContent = 'Incorrect M-PIN. Try 1234 or your updated PIN.';
+          err.classList.remove('hidden');
+        }
+      };
+
+      window.attemptBiometricUnlock = function () {
+        document.getElementById('lockOverlay').classList.add('hidden');
+        showToast('Fingerprint Biometric Verified!');
+      };
+
+      // Initial boot render
+      renderApp();
+    })();
+  </script>
+</body>
+</html>
